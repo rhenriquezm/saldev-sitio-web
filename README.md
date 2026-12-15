@@ -36,3 +36,14 @@ También puedes abrir `index.html` directamente en el navegador.
 - El formulario abre el cliente de correo (`mailto:`) sin backend. Para envío real, conecta Formspree, Netlify Forms o tu API.
 - Para imágenes de proyectos, guarda los archivos en `img/` y pon la ruta en el campo `image` de cada proyecto.
 - Cambia el título y la descripción SEO en `index.html`.
+
+## Despliegue (GitHub Actions → cPanel)
+
+`.github/workflows/deploy.yml` compila en cada push y pull request a `main`; solo los push a `main` (o la ejecución manual) publican en el servidor por FTPS.
+
+1. En cPanel → **Cuentas FTP**, crea una cuenta cuyo directorio sea la carpeta pública del sitio (por ejemplo `public_html`).
+2. En GitHub → **Settings → Environments**, crea `production` y agrega los secrets:
+   - `FTP_SERVER`: host FTP (sin `ftp://`)
+   - `FTP_USERNAME`: usuario completo (`usuario@dominio`)
+   - `FTP_PASSWORD`: contraseña
+3. Opcional: variable `FTP_SERVER_DIR` si la cuenta FTP no apunta directo a la carpeta pública (debe terminar en `/`, ej. `public_html/`).
