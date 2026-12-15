@@ -1,0 +1,16 @@
+@use 'variables' as *;
+
+@mixin up($bp) {
+  @media (min-width: $bp) { @content; }
+}
+
+@mixin down($bp) {
+  @media (max-width: $bp - 1px) { @content; }
+}
+
+@mixin gradient-text {
+  background: linear-gradient(120deg, $accent, $accent-2);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}

@@ -1,0 +1,92 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+@use 'sass:map';
+
+// ---------- Temas -> CSS custom properties ----------
+:root {
+  --accent: #{$accent};
+  --accent-2: #{$accent-2};
+  --radius: #{$radius};
+  --radius-sm: #{$radius-sm};
+  --header-h: #{$header-h};
+  --font-sans: #{$font-sans};
+  --font-mono: #{$font-mono};
+}
+
+@each $name, $vars in $themes {
+  [data-theme='#{$name}'] {
+    color-scheme: $name;
+    @each $key, $value in $vars {
+      --#{$key}: #{$value};
+    }
+  }
+}
+
+// ---------- Reset ----------
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 8px);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  transition: background .3s, color .3s;
+}
+
+h1, h2, h3, p, ul, ol { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+
+:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+::selection { background: var(--accent); color: #fff; }
+
+// ---------- Utilidades ----------
+.container {
+  width: min(100% - 2.5rem, #{$container});
+  margin-inline: auto;
+}
+
+.gradient-text { @include gradient-text; }
+
+.bg-glow {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: var(--glow);
+  background:
+    radial-gradient(600px 400px at 85% -5%, $accent, transparent 70%),
+    radial-gradient(500px 400px at -5% 35%, $accent-2, transparent 70%);
+}
+
+// Animación de aparición
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .7s ease, transform .7s ease;
+  &.is-visible { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}

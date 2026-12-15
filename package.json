@@ -1,0 +1,14 @@
+{
+  "name": "saldev-sitio-web",
+  "version": "1.0.0",
+  "description": "Sitio web / portafolio para desarrollador (HTML + SCSS + JS)",
+  "private": true,
+  "scripts": {
+    "build": "sass scss/main.scss css/main.css --style=compressed --no-source-map",
+    "dev": "sass scss/main.scss css/main.css --watch",
+    "serve": "npx serve ."
+  },
+  "devDependencies": {
+    "sass": "^1.80.0"
+  }
+}

@@ -1,0 +1,38 @@
+# SALDEV · Sitio web de desarrollador
+
+Portafolio moderno en **HTML + SCSS + JavaScript** (sin frameworks). Tema oscuro/claro, animaciones suaves y diseño responsivo.
+
+## Estructura
+
+```
+index.html        Estructura de la página
+js/data.js        ✏️  TODO el contenido editable (textos, proyectos, skills...)
+js/main.js        Lógica (render, tema, menú, filtros, formulario)
+scss/             Estilos fuente (variables, base, componentes, layout)
+css/main.css      CSS compilado (ya incluido, se abre sin build)
+```
+
+## Cómo personalizar
+
+1. **Contenido:** edita `js/data.js` (nombre, roles, redes, proyectos, experiencia, contacto, correo del formulario).
+2. **Colores y fuentes:** edita `scss/_variables.scss` (`$accent`, `$accent-2`, temas claro/oscuro).
+3. Recompila los estilos.
+
+## Comandos
+
+Requiere Node 18+ (el proyecto usa `sass` moderno).
+
+```bash
+npm install
+npm run dev     # compila y vigila cambios en scss/
+npm run build   # CSS minificado en css/main.css
+npm run serve   # servidor local
+```
+
+También puedes abrir `index.html` directamente en el navegador.
+
+## Notas
+
+- El formulario abre el cliente de correo (`mailto:`) sin backend. Para envío real, conecta Formspree, Netlify Forms o tu API.
+- Para imágenes de proyectos, guarda los archivos en `img/` y pon la ruta en el campo `image` de cada proyecto.
+- Cambia el título y la descripción SEO en `index.html`.
