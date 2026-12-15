@@ -26,12 +26,13 @@ jobs:
       - name: Preparar archivos publicos
         run: |
           mkdir dist
-          cp -r index.html favicon.svg apple-touch-icon.png css js dist/
+          cp -r .htaccess index.html favicon.svg apple-touch-icon.png css js dist/
           if [ -d img ]; then cp -r img dist/; fi
       - uses: actions/upload-artifact@v4
         with:
           name: site
           path: dist
+          include-hidden-files: true
 
   deploy:
     needs: build
