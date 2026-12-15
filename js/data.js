@@ -5,7 +5,7 @@
 
 const SITE = {
   // ---------- General ----------
-  title: "SALDEV | Desarrollador de Software",
+  title: "SALDEV | Ingeniero de Software",
   logo: "dev",                      // texto dentro de  <dev/>
   email: "tu@correo.com",           // recibe los mensajes del formulario
   footer: "© {year} SALDEV. Hecho con HTML, SCSS y JavaScript.",
