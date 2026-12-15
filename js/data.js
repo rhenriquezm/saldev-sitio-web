@@ -12,7 +12,7 @@ const SITE = {
 
   // ---------- Hero ----------
   hero: {
-    badge: "Disponible para nuevos proyectos.",
+    badge: "Prueba completa",
     greeting: "Hola, soy",
     name: "Tu Nombre",
     // Los roles rotan con efecto de escritura
