@@ -35,8 +35,8 @@ const SITE = {
   codeCard: {
     variable: "developer",
     fields: {
-      name: "Tu Nombre",
-      location: "Ciudad, País",
+      name: "Rodrigo Henríquez",
+      location: "Valparaíso, Chile",
       stack: ["JavaScript", "TypeScript", "Node.js", "React"],
       coffee: true,
       available: true
