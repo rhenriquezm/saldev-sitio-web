@@ -7,12 +7,12 @@ const SITE = {
   // ---------- General ----------
   title: "SALDEV | Ingeniero de Software",
   logo: "dev",                      // texto dentro de  <dev/>
-  email: "tu@correo.com",           // recibe los mensajes del formulario
+  email: "r.henriquez.moreno@gmail.com",           // recibe los mensajes del formulario
   footer: "© {year} SALDEV. Hecho con HTML, SCSS y JavaScript.",
 
   // ---------- Hero ----------
   hero: {
-    badge: "Disponible para nuevos proyectos.",
+    badge: "Disponible para nuevos proyectos",
     greeting: "Hola, soy",
     name: "Rodrigo Henríquez",
     // Los roles rotan con efecto de escritura
