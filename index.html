@@ -18,11 +18,12 @@
 <body>
   <div class="bg-glow pointer-events-none fixed inset-0 -z-10" aria-hidden="true"></div>
 
-  <header class="fixed inset-x-0 top-0 z-100 h-(--header-h) border-b border-transparent transition-[background-color,border-color,backdrop-filter] duration-300 [&.is-scrolled]:border-line [&.is-scrolled]:bg-[color-mix(in_srgb,var(--bg)_78%,transparent)] [&.is-scrolled]:backdrop-blur-[14px]" id="header">
-    <div class="wrap flex h-full items-center justify-between">
+  <header class="group/header fixed inset-x-0 top-0 z-100 h-(--header-h) pt-2" id="header">
+    <!-- El vidrio va en ::before para no afectar la posición del menú móvil -->
+    <div class="wrap relative isolate flex h-14 items-center justify-between rounded-2xl px-3 before:absolute before:inset-0 before:-z-10 before:rounded-[inherit] before:border before:border-transparent before:transition-[background-color,border-color,box-shadow] before:duration-300 group-[.is-scrolled]/header:before:border-line group-[.is-scrolled]/header:before:bg-[color-mix(in_srgb,var(--bg)_72%,transparent)] group-[.is-scrolled]/header:before:shadow-[0_8px_30px_rgba(0,0,0,.14)] group-[.is-scrolled]/header:before:backdrop-blur-[14px]">
       <a href="#inicio" class="font-mono text-[1.15rem] font-medium [&>span]:text-gradient [&>span]:font-bold" id="logo">&lt;<span>dev</span>/&gt;</a>
-      <nav class="max-md:pointer-events-none max-md:fixed max-md:inset-x-0 max-md:top-(--header-h) max-md:-translate-y-[110%] max-md:border-b max-md:border-line max-md:bg-bg max-md:px-5 max-md:pt-4 max-md:pb-6 max-md:opacity-0 max-md:transition-[translate,opacity] max-md:duration-300 max-md:[&.is-open]:pointer-events-auto max-md:[&.is-open]:translate-y-0 max-md:[&.is-open]:opacity-100" id="nav" aria-label="Principal">
-        <ul class="flex gap-1 max-md:flex-col" id="navList"></ul>
+      <nav class="md:rounded-full md:border md:border-line md:bg-surface/50 md:p-1 max-md:invisible max-md:pointer-events-none max-md:absolute max-md:inset-x-0 max-md:top-[calc(100%+.5rem)] max-md:-translate-y-2 max-md:rounded-2xl max-md:border max-md:border-line max-md:bg-bg max-md:p-2 max-md:opacity-0 max-md:shadow-[var(--shadow)] max-md:transition-[translate,opacity,visibility] max-md:duration-300 max-md:[&.is-open]:visible max-md:[&.is-open]:pointer-events-auto max-md:[&.is-open]:translate-y-0 max-md:[&.is-open]:opacity-100" id="nav" aria-label="Principal">
+        <ul class="flex gap-0.5 max-md:flex-col" id="navList"></ul>
       </nav>
       <div class="flex gap-[.6rem]">
         <button class="icon-btn" id="themeToggle" aria-label="Cambiar tema">
@@ -145,10 +146,22 @@
     </section>
   </main>
 
-  <footer class="border-t border-line py-8 text-[.9rem] text-muted">
-    <div class="wrap flex flex-wrap justify-between gap-4">
-      <p id="footerText"></p>
-      <a href="#inicio" class="hover:text-accent-2">Volver arriba ↑</a>
+  <footer class="relative bg-alt text-[.9rem] text-muted before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-[linear-gradient(90deg,transparent,var(--color-accent),var(--color-accent-2),transparent)] before:opacity-60 before:content-['']">
+    <div class="wrap pt-12 pb-8">
+      <div class="flex flex-col items-center gap-6 text-center lg:flex-row lg:justify-between lg:text-left">
+        <div>
+          <a href="#inicio" class="font-mono text-[1.15rem] font-medium text-fg [&>span]:text-gradient [&>span]:font-bold" id="footerLogo"></a>
+          <p class="mt-1 text-[.85rem]" id="footerTagline"></p>
+        </div>
+        <nav aria-label="Secciones">
+          <ul class="flex flex-wrap justify-center gap-x-6 gap-y-2" id="footerNav"></ul>
+        </nav>
+        <ul class="flex gap-2" id="footerSocials"></ul>
+      </div>
+      <div class="mt-8 flex flex-col-reverse items-center gap-4 border-t border-line pt-6 text-[.82rem] sm:flex-row sm:justify-between">
+        <p class="text-center" id="footerText"></p>
+        <a href="#inicio" class="rounded-full border border-line px-4 py-1.5 transition-colors hover:border-accent hover:text-fg">Volver arriba ↑</a>
+      </div>
     </div>
   </footer>
 
