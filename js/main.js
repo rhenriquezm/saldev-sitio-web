@@ -18,7 +18,14 @@
     document.title = SITE.title;
     $('#logo').innerHTML = `&lt;<span>${esc(SITE.logo)}</span>/&gt;`;
     $('#navList').innerHTML = SITE.nav
-      .map((n) => `<li><a href="${esc(n.href)}" class="nav-link relative rounded-lg max-md:block px-[.9rem] py-2 text-[.92rem] font-medium text-muted transition-colors hover:text-fg max-md:px-4 max-md:py-[.8rem] max-md:text-[1rem] [&.is-active]:bg-surface [&.is-active]:text-fg">${esc(n.label)}</a></li>`).join('');
+      .map((n) => `<li><a href="${esc(n.href)}" class="nav-link relative block rounded-full px-3 py-1.5 text-[.88rem] lg:px-[.9rem] max-md:rounded-xl font-medium text-muted transition-colors hover:text-fg max-md:px-4 max-md:py-[.8rem] max-md:text-[1rem] [&.is-active]:bg-accent/15 [&.is-active]:text-fg">${esc(n.label)}</a></li>`).join('');
+    $('#footerLogo').innerHTML = $('#logo').innerHTML;
+    setText('footerTagline', SITE.hero.roles[0] || '');
+    $('#footerNav').innerHTML = SITE.nav
+      .map((n) => `<li><a href="${esc(n.href)}" class="transition-colors hover:text-fg">${esc(n.label)}</a></li>`).join('');
+    $('#footerSocials').innerHTML = SITE.socials.map((x) =>
+      `<li><a href="${esc(x.url)}" target="_blank" rel="noopener" aria-label="${esc(x.label)}" title="${esc(x.label)}" class="grid size-9 place-items-center rounded-full border border-line font-mono text-[.78rem] transition-colors hover:border-accent hover:text-fg">${esc(x.short)}</a></li>`
+    ).join('');
     setText('footerText', SITE.footer.replace('{year}', new Date().getFullYear()));
   }
 
