@@ -61,7 +61,7 @@ const SITE = {
       "Cuando no estoy programando, me gusta leer, hacer deporte y viajar."
     ],
     highlights: [
-      "📍 Ciudad, País",
+      "📍 Valparaíso, Chile",
       "🎓 Ingeniería en Informática",
       "🌎 Español (nativo) · Inglés (avanzado)",
       "⚡ Enfoque en rendimiento y accesibilidad"
