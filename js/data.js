@@ -26,7 +26,7 @@ const SITE = {
 
   // ---------- Redes (icono = texto corto) ----------
   socials: [
-    { label: "GitHub",   short: "GH", url: "https://github.com/rhenriquezm" },
+    { label: "GitHub",   short: "GH", url: "https://github.com/" },
     { label: "LinkedIn", short: "in", url: "https://linkedin.com/in/tu-usuario" },
     { label: "X",        short: "X",  url: "https://x.com/tu-usuario" }
   ],
@@ -191,7 +191,7 @@ const SITE = {
     links: [
       { label: "Correo",   value: "tu@correo.com",  href: "mailto:tu@correo.com" },
       { label: "Teléfono", value: "+56 9 0000 0000", href: "tel:+56900000000" },
-      { label: "GitHub",   value: "github.com/rhenriquezm", href: "https://github.com/rhenriquezm" }
+      { label: "GitHub",   value: "github.com/", href: "https://github.com/" }
     ]
   },
 
