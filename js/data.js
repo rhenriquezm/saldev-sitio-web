@@ -14,7 +14,7 @@ const SITE = {
   hero: {
     badge: "Disponible para nuevos proyectos.",
     greeting: "Hola, soy",
-    name: "Tu Nombre",
+    name: "Rodrigo Henríquez",
     // Los roles rotan con efecto de escritura
     roles: ["Desarrollador Full Stack", "Ingeniero de Software", "Creador de productos web"],
     description:
