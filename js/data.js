@@ -60,11 +60,11 @@ const SITE = {
       "Disfruto aprender nuevas tecnologías, trabajar en equipo y compartir conocimiento. " +
       "Cuando no estoy programando, me gusta leer, hacer deporte y viajar."
     ],
-    highlights: [
-      "📍 Valparaíso, Chile",
-      "🎓 Ingeniería en Informática",
-      "🌎 Español (nativo) · Inglés (avanzado)",
-      "⚡ Enfoque en rendimiento y accesibilidad"
+    highlights: [   // icon: location | education | language | performance
+      { icon: "location", text: "Valparaíso, Chile" },
+      { icon: "education", text: "Ingeniería en Informática" },
+      { icon: "language", text: "Español (nativo) · Inglés (avanzado)" },
+      { icon: "performance", text: "Enfoque en rendimiento y accesibilidad" }
     ]
   },
 
@@ -101,7 +101,7 @@ const SITE = {
       category: "Web App",
       description: "Tienda en línea con carrito, pagos con Stripe y panel de administración.",
       tags: ["React", "Node.js", "PostgreSQL"],
-      image: "",
+      image: "img/ecommerce.svg",
       demo: "#",
       repo: "#"
     },
@@ -110,7 +110,7 @@ const SITE = {
       category: "Web App",
       description: "Visualización de métricas en tiempo real con gráficos interactivos.",
       tags: ["Vue", "D3.js", "WebSockets"],
-      image: "",
+      image: "img/analytics.svg",
       demo: "#",
       repo: "#"
     },
@@ -119,7 +119,7 @@ const SITE = {
       category: "Backend",
       description: "API REST documentada con autenticación JWT, roles y pruebas automáticas.",
       tags: ["Node.js", "Express", "MongoDB"],
-      image: "",
+      image: "img/api.svg",
       demo: "",
       repo: "#"
     },
@@ -128,7 +128,7 @@ const SITE = {
       category: "Mobile",
       description: "Aplicación multiplataforma para seguimiento de rutinas y progreso.",
       tags: ["React Native", "Firebase"],
-      image: "",
+      image: "img/fitness.svg",
       demo: "#",
       repo: "#"
     },
@@ -137,7 +137,7 @@ const SITE = {
       category: "Herramientas",
       description: "Herramienta de línea de comandos que automatiza despliegues y tareas repetitivas.",
       tags: ["Node.js", "TypeScript"],
-      image: "",
+      image: "img/cli.svg",
       demo: "",
       repo: "#"
     },
@@ -146,7 +146,7 @@ const SITE = {
       category: "Web App",
       description: "Sitio web institucional responsivo, optimizado para SEO y velocidad.",
       tags: ["HTML", "SCSS", "JavaScript"],
-      image: "",
+      image: "img/corporate.svg",
       demo: "#",
       repo: "#"
     }

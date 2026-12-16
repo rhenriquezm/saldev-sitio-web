@@ -58,11 +58,19 @@
       </div>`).join('');
   }
 
+  // Íconos de "Sobre mí" (trazos SVG)
+  const ICONS = {
+    location: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>',
+    education: '<path d="M22 9 12 5 2 9l10 4 10-4zv6M6 11v5c3 3 9 3 12 0v-5"/>',
+    language: '<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z"/>',
+    performance: '<path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>'
+  };
+
   function renderAbout() {
     const a = SITE.about;
     setText('aboutTitle', a.title);
     $('#aboutText').innerHTML = a.paragraphs.map((t) => `<p>${esc(t)}</p>`).join('');
-    $('#aboutList').innerHTML = a.highlights.map((t) => `<li class="rounded-[10px] border border-line bg-surface px-[1.1rem] py-[.9rem]">${esc(t)}</li>`).join('');
+    $('#aboutList').innerHTML = a.highlights.map((h) => `<li class="flex items-center gap-[.8rem] rounded-[10px] border border-line bg-surface px-[1.1rem] py-[.9rem]"><svg class="size-5 shrink-0 text-accent-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[h.icon] || ''}</svg><span>${esc(h.text)}</span></li>`).join('');
   }
 
   function renderSkills() {
