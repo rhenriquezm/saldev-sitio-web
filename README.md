@@ -39,14 +39,17 @@ También puedes abrir `index.html` directamente en el navegador.
 
 ## Despliegue (GitHub Actions → cPanel)
 
-`.github/workflows/deploy.yml` compila en cada push a `main` y `develop` y en cada pull request a `main`. Los push (o la ejecución manual) publican por FTPS; los pull request no.
+`.github/workflows/deploy.yml` compila en cada push a `main`, `release` y `develop` y en cada pull request a `main` o `release`. Los push (o la ejecución manual) publican por FTPS; los pull request no.
 
 | Rama | Environment | Sitio |
 |---|---|---|
 | `main` | `production` | https://saldev.cl |
+| `release` | `qa` | https://qa.saldev.cl |
 | `develop` | `development` | https://dev.saldev.cl |
 
-Cada environment tiene sus propios secrets `FTP_*`. En `development`, `FTP_SERVER_DIR` es obligatorio.
+Cada environment tiene sus propios secrets `FTP_*`. En `development` y `qa`, `FTP_SERVER_DIR` es obligatorio.
+
+Flujo: `develop` → pull request a `release` → pull request a `main`.
 
 1. En cPanel → **Cuentas FTP**, crea una cuenta cuyo directorio sea la carpeta pública del sitio (por ejemplo `public_html`).
 2. En GitHub → **Settings → Environments**, crea `production` y agrega los secrets:
