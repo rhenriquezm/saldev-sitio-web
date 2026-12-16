@@ -1,14 +1,15 @@
 {
   "name": "saldev-sitio-web",
   "version": "1.0.0",
-  "description": "Sitio web / portafolio para desarrollador (HTML + SCSS + JS)",
+  "description": "Sitio web / portafolio para desarrollador (HTML + Tailwind CSS + JS)",
   "private": true,
   "scripts": {
-    "build": "sass scss/main.scss css/main.css --style=compressed --no-source-map",
-    "dev": "sass scss/main.scss css/main.css --watch",
+    "build": "\"$npm_node_execpath\" node_modules/@tailwindcss/cli/dist/index.mjs -i src/styles.css -o css/main.css --minify",
+    "dev": "\"$npm_node_execpath\" node_modules/@tailwindcss/cli/dist/index.mjs -i src/styles.css -o css/main.css --watch",
     "serve": "npx serve ."
   },
   "devDependencies": {
-    "sass": "^1.80.0"
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
   }
 }
