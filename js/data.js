@@ -8,7 +8,7 @@ const SITE = {
   title: "SALDEV | Ingeniero de Software",
   logo: "dev",                      // texto dentro de  <dev/>
   email: "r.henriquez.moreno@gmail.com",           // recibe los mensajes del formulario
-  footer: "© {year} SALDEV. Hecho con HTML, SCSS y JavaScript.",
+  footer: "© {year} SALDEV. Hecho con HTML, Tailwind CSS y JavaScript.",
 
   // ---------- Hero ----------
   hero: {

@@ -1,6 +1,6 @@
 # SALDEV · Sitio web de desarrollador
 
-Portafolio moderno en **HTML + SCSS + JavaScript** (sin frameworks). Tema oscuro/claro, animaciones suaves y diseño responsivo.
+Portafolio moderno en **HTML + Tailwind CSS + JavaScript** (sin frameworks de JavaScript). Tema oscuro/claro, animaciones suaves y diseño responsivo.
 
 ## Estructura
 
@@ -8,23 +8,23 @@ Portafolio moderno en **HTML + SCSS + JavaScript** (sin frameworks). Tema oscuro
 index.html        Estructura de la página
 js/data.js        ✏️  TODO el contenido editable (textos, proyectos, skills...)
 js/main.js        Lógica (render, tema, menú, filtros, formulario)
-scss/             Estilos fuente (variables, base, componentes, layout)
+src/styles.css    Colores, fuentes y estilos compartidos de Tailwind
 css/main.css      CSS compilado (ya incluido, se abre sin build)
 ```
 
 ## Cómo personalizar
 
 1. **Contenido:** edita `js/data.js` (nombre, roles, redes, proyectos, experiencia, contacto, correo del formulario).
-2. **Colores y fuentes:** edita `scss/_variables.scss` (`$accent`, `$accent-2`, temas claro/oscuro).
+2. **Colores y fuentes:** edita `src/styles.css` (bloque `@theme` y temas claro/oscuro). El resto del diseño son clases de Tailwind en `index.html` y `js/main.js`.
 3. Recompila los estilos.
 
 ## Comandos
 
-Requiere Node 18+ (el proyecto usa `sass` moderno).
+Requiere Node 20+ (el proyecto usa 24, ver `.nvmrc`). `css/main.css` se genera: no lo edites a mano.
 
 ```bash
 npm install
-npm run dev     # compila y vigila cambios en scss/
+npm run dev     # compila y vigila cambios
 npm run build   # CSS minificado en css/main.css
 npm run serve   # servidor local
 ```

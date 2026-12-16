@@ -1,0 +1,128 @@
+/* Estilos del sitio con Tailwind CSS. Compila con:  npm run build  (o  npm run dev) */
+@import "tailwindcss" source(none);
+@source "../index.html";
+@source "../js";
+
+/* dark: sigue al atributo data-theme, no a la preferencia del sistema */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+/* ---------- Colores y fuentes: cámbialos aquí ---------- */
+@theme inline {
+  --color-accent: #7c5cff;
+  --color-accent-2: #22d3ee;
+  --color-bg: var(--bg);
+  --color-alt: var(--bg-alt);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--border);
+  --color-fg: var(--text);
+  --color-muted: var(--text-muted);
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+}
+
+:root { --header-h: 68px; }
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0b0d12; --bg-alt: #0f121a; --surface: #141824; --surface-2: #1a2030;
+  --border: rgba(255, 255, 255, .08); --text: #e7eaf3; --text-muted: #9aa3b8;
+  --shadow: 0 10px 40px rgba(0, 0, 0, .45); --glow: .35;
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f7f8fc; --bg-alt: #eef0f7; --surface: #ffffff; --surface-2: #f1f3fa;
+  --border: rgba(15, 20, 40, .1); --text: #12162a; --text-muted: #5a6280;
+  --shadow: 0 10px 30px rgba(30, 40, 90, .12); --glow: .18;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 8px); }
+  body {
+    @apply overflow-x-hidden bg-bg font-sans text-fg antialiased;
+    line-height: 1.65;
+    transition: background .3s, color .3s;
+  }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-accent-2); outline-offset: 3px; border-radius: 6px; }
+  ::selection { background: var(--color-accent); color: #fff; }
+}
+
+@utility wrap {
+  width: min(100% - 2.5rem, 1120px);
+  margin-inline: auto;
+}
+
+@utility text-gradient {
+  background: linear-gradient(120deg, var(--color-accent), var(--color-accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility box {
+  @apply rounded-2xl border border-line bg-surface;
+}
+
+/* ---------- Piezas que se repiten ---------- */
+@layer components {
+  /* Aparición al hacer scroll (main.js agrega is-visible) */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.is-visible { opacity: 1; transform: none; }
+
+  .card {
+    @apply box;
+    transition: translate .3s, transform .3s, border-color .3s, box-shadow .3s;
+    @apply hover:-translate-y-1 hover:border-accent/50 hover:shadow-[var(--shadow)];
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-transparent px-6 py-[.8rem] text-[.95rem] font-semibold hover:-translate-y-0.5;
+    transition: translate .2s, box-shadow .2s, background .2s, border-color .2s;
+  }
+  .btn-primary {
+    @apply text-white shadow-[0_8px_24px_rgba(124,92,255,.4)] hover:shadow-[0_12px_32px_rgba(124,92,255,.55)];
+    background: linear-gradient(120deg, var(--color-accent), #6a47f0);
+  }
+  .btn-ghost { @apply border-line hover:border-accent hover:bg-surface; }
+
+  .icon-btn {
+    @apply grid size-[42px] place-items-center rounded-xl border border-line bg-surface hover:-translate-y-px hover:border-accent;
+    transition: border-color .2s, translate .2s;
+  }
+
+  .eyebrow { @apply inline-block font-mono text-[.82rem] tracking-[.06em] text-accent-2 uppercase; }
+
+  .title { @apply mt-2 text-[clamp(1.7rem,4vw,2.5rem)] leading-[1.2] font-bold tracking-[-.02em]; }
+
+  .chip {
+    @apply rounded-full border border-line px-[1.1rem] py-[.45rem] text-[.88rem] font-medium text-muted transition-all hover:border-accent hover:text-fg;
+  }
+  .chip.is-active { @apply border-accent bg-accent text-white; }
+
+  .field {
+    @apply w-full resize-y rounded-[10px] border border-line bg-bg px-4 py-[.8rem] transition-[border-color,box-shadow] placeholder:text-muted placeholder:opacity-70 focus:border-accent focus:shadow-[0_0_0_3px_rgba(124,92,255,.25)] focus:outline-none;
+  }
+}
+
+/* ---------- Fondo y animaciones ---------- */
+.bg-glow {
+  opacity: var(--glow);
+  background:
+    radial-gradient(600px 400px at 85% -5%, var(--color-accent), transparent 70%),
+    radial-gradient(500px 400px at -5% 35%, var(--color-accent-2), transparent 70%);
+}
+
+@keyframes dot-pulse {
+  70%  { box-shadow: 0 0 0 9px rgba(34, 197, 94, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+}
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes float { 50% { transform: translateY(-10px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}

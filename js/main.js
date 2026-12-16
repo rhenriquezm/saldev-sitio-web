@@ -18,7 +18,7 @@
     document.title = SITE.title;
     $('#logo').innerHTML = `&lt;<span>${esc(SITE.logo)}</span>/&gt;`;
     $('#navList').innerHTML = SITE.nav
-      .map((n) => `<li><a href="${esc(n.href)}" class="nav__link">${esc(n.label)}</a></li>`).join('');
+      .map((n) => `<li><a href="${esc(n.href)}" class="nav-link relative rounded-lg max-md:block px-[.9rem] py-2 text-[.92rem] font-medium text-muted transition-colors hover:text-fg max-md:px-4 max-md:py-[.8rem] max-md:text-[1rem] [&.is-active]:bg-surface [&.is-active]:text-fg">${esc(n.label)}</a></li>`).join('');
     setText('footerText', SITE.footer.replace('{year}', new Date().getFullYear()));
   }
 
@@ -33,28 +33,28 @@
     s.textContent = h.secondaryCta.text; s.href = h.secondaryCta.href;
 
     $('#heroSocials').innerHTML = SITE.socials.map((x) =>
-      `<li><a href="${esc(x.url)}" target="_blank" rel="noopener" aria-label="${esc(x.label)}" title="${esc(x.label)}">${esc(x.short)}</a></li>`
+      `<li><a href="${esc(x.url)}" target="_blank" rel="noopener" aria-label="${esc(x.label)}" title="${esc(x.label)}" class="grid size-[42px] place-items-center rounded-xl border border-line font-mono text-[.85rem] font-medium text-muted transition-all hover:-translate-y-0.5 hover:border-accent hover:bg-accent hover:text-white">${esc(x.short)}</a></li>`
     ).join('');
 
     // Tarjeta de código
     const c = SITE.codeCard;
     const val = (v) => {
-      if (Array.isArray(v)) return '[' + v.map((i) => `<span class="tk-str">"${esc(i)}"</span>`).join(', ') + ']';
-      if (typeof v === 'boolean') return `<span class="tk-bool">${v}</span>`;
-      if (typeof v === 'number') return `<span class="tk-num">${v}</span>`;
-      return `<span class="tk-str">"${esc(v)}"</span>`;
+      if (Array.isArray(v)) return '[' + v.map((i) => `<span class="text-[#a5e075]">"${esc(i)}"</span>`).join(', ') + ']';
+      if (typeof v === 'boolean') return `<span class="text-[#ffcb6b]">${v}</span>`;
+      if (typeof v === 'number') return `<span class="text-[#f78c6c]">${v}</span>`;
+      return `<span class="text-[#a5e075]">"${esc(v)}"</span>`;
     };
     const lines = Object.entries(c.fields)
-      .map(([k, v]) => `  <span class="tk-key">${esc(k)}</span>: ${val(v)},`).join('\n');
+      .map(([k, v]) => `  <span class="text-accent-2">${esc(k)}</span>: ${val(v)},`).join('\n');
     $('#codeCard').innerHTML =
-      `<span class="tk-kw">const</span> <span class="tk-var">${esc(c.variable)}</span> = {\n${lines}\n};`;
+      `<span class="text-[#c792ea]">const</span> <span class="text-[#82aaff]">${esc(c.variable)}</span> = {\n${lines}\n};`;
   }
 
   function renderStats() {
     $('#statsGrid').innerHTML = SITE.stats.map((s) => `
-      <div class="stat reveal">
-        <strong class="stat__value"><span data-count="${Number(s.value)}">0</span>${esc(s.suffix)}</strong>
-        <span class="stat__label">${esc(s.label)}</span>
+      <div class="reveal box p-6 text-center">
+        <strong class="text-gradient block text-[clamp(1.8rem,4vw,2.6rem)] font-extrabold"><span data-count="${Number(s.value)}">0</span>${esc(s.suffix)}</strong>
+        <span class="text-[.9rem] text-muted">${esc(s.label)}</span>
       </div>`).join('');
   }
 
@@ -62,17 +62,17 @@
     const a = SITE.about;
     setText('aboutTitle', a.title);
     $('#aboutText').innerHTML = a.paragraphs.map((t) => `<p>${esc(t)}</p>`).join('');
-    $('#aboutList').innerHTML = a.highlights.map((t) => `<li>${esc(t)}</li>`).join('');
+    $('#aboutList').innerHTML = a.highlights.map((t) => `<li class="rounded-[10px] border border-line bg-surface px-[1.1rem] py-[.9rem]">${esc(t)}</li>`).join('');
   }
 
   function renderSkills() {
     $('#skillsGrid').innerHTML = SITE.skills.map((g) => `
-      <article class="card skill-group reveal">
-        <h3>${esc(g.group)}</h3>
+      <article class="card reveal p-7">
+        <h3 class="mb-5 text-[1.1rem] font-bold">${esc(g.group)}</h3>
         ${g.items.map((i) => `
-          <div class="skill">
-            <div class="skill__top"><span>${esc(i.name)}</span><span>${Number(i.level)}%</span></div>
-            <div class="skill__bar"><i style="--level:${Number(i.level)}%"></i></div>
+          <div class="not-first-of-type:mt-4">
+            <div class="mb-[.4rem] flex justify-between text-[.9rem]"><span>${esc(i.name)}</span><span class="font-mono text-muted">${Number(i.level)}%</span></div>
+            <div class="h-2 overflow-hidden rounded-full bg-surface-2"><i class="block h-full w-0 rounded-[inherit] bg-[linear-gradient(90deg,var(--color-accent),var(--color-accent-2))] transition-[width] delay-200 duration-[1200ms] ease-[cubic-bezier(.2,.8,.2,1)] [.is-visible_&]:w-(--level)" style="--level:${Number(i.level)}%"></i></div>
           </div>`).join('')}
       </article>`).join('');
   }
@@ -83,16 +83,16 @@
       `<button class="chip${c === filter ? ' is-active' : ''}" data-filter="${esc(c)}">${esc(c)}</button>`).join('');
 
     const list = SITE.projects.filter((p) => filter === 'Todos' || p.category === filter);
-    $('#projectsGrid').innerHTML = list.map((p, i) => `
-      <article class="card project reveal is-visible" style="--i:${i}">
-        <div class="project__media" ${p.image ? `style="background-image:url('${esc(p.image)}')"` : ''}>
-          <span class="project__cat">${esc(p.category)}</span>
+    $('#projectsGrid').innerHTML = list.map((p) => `
+      <article class="card reveal is-visible flex flex-col overflow-hidden">
+        <div class="relative aspect-video bg-surface-2 bg-[linear-gradient(135deg,rgba(124,92,255,.85),rgba(34,211,238,.75))] bg-cover bg-center" ${p.image ? `style="background-image:url('${esc(p.image)}')"` : ''}>
+          <span class="absolute top-[.8rem] left-[.8rem] rounded-full bg-black/45 px-[.7rem] py-[.2rem] text-[.75rem] font-semibold text-white backdrop-blur-[6px]">${esc(p.category)}</span>
         </div>
-        <div class="project__body">
-          <h3>${esc(p.title)}</h3>
-          <p>${esc(p.description)}</p>
-          <ul class="tags">${p.tags.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
-          <div class="project__links">
+        <div class="flex flex-1 flex-col gap-[.8rem] p-[1.4rem]">
+          <h3 class="text-[1.15rem] font-bold">${esc(p.title)}</h3>
+          <p class="flex-1 text-[.95rem] text-muted">${esc(p.description)}</p>
+          <ul class="flex flex-wrap gap-[.4rem]">${p.tags.map((t) => `<li class="rounded-md bg-accent-2/10 px-[.65rem] py-[.15rem] font-mono text-[.75rem] text-accent-2">${esc(t)}</li>`).join('')}</ul>
+          <div class="flex gap-[1.2rem] text-[.9rem] font-semibold text-accent-2 [&>a]:underline-offset-4 [&>a:hover]:underline">
             ${p.demo ? `<a href="${esc(p.demo)}" target="_blank" rel="noopener">Demo ↗</a>` : ''}
             ${p.repo ? `<a href="${esc(p.repo)}" target="_blank" rel="noopener">Código ↗</a>` : ''}
           </div>
@@ -102,10 +102,10 @@
 
   function renderExperience() {
     $('#timeline').innerHTML = SITE.experience.map((e) => `
-      <li class="timeline__item reveal">
-        <span class="timeline__period">${esc(e.period)}</span>
-        <h3>${esc(e.role)} <small>· ${esc(e.company)}</small></h3>
-        <ul>${e.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>
+      <li class="reveal relative pb-10 last:pb-0 before:absolute before:top-[.45rem] before:-left-8 before:size-3.5 before:rounded-full before:border-[3px] before:border-accent before:bg-alt before:content-['']">
+        <span class="font-mono text-[.8rem] text-accent-2">${esc(e.period)}</span>
+        <h3 class="mt-[.3rem] mb-[.7rem] text-[1.15rem] font-bold">${esc(e.role)} <small class="text-[.95rem] font-medium text-muted">· ${esc(e.company)}</small></h3>
+        <ul class="grid gap-[.4rem] text-muted">${e.points.map((p) => `<li class="relative pl-[1.1rem] before:absolute before:left-0 before:text-accent-2 before:content-['▹']">${esc(p)}</li>`).join('')}</ul>
       </li>`).join('');
   }
 
@@ -113,7 +113,7 @@
     setText('contactTitle', SITE.contact.title);
     setText('contactText', SITE.contact.text);
     $('#contactLinks').innerHTML = SITE.contact.links.map((l) =>
-      `<li><span>${esc(l.label)}</span><a href="${esc(l.href)}">${esc(l.value)}</a></li>`).join('');
+      `<li class="grid gap-0.5"><span class="text-[.78rem] tracking-[.06em] text-muted uppercase">${esc(l.label)}</span><a class="font-semibold hover:text-accent-2" href="${esc(l.href)}">${esc(l.value)}</a></li>`).join('');
   }
 
   /* ---------- Interacciones ---------- */
@@ -174,9 +174,9 @@
       const open = nav.classList.toggle('is-open');
       btn.setAttribute('aria-expanded', String(open));
     });
-    $$('.nav__link').forEach((a) => a.addEventListener('click', close));
+    $$('.nav-link').forEach((a) => a.addEventListener('click', close));
 
-    const links = $$('.nav__link');
+    const links = $$('.nav-link');
     const spy = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
         if (e.isIntersecting) links.forEach((l) =>
@@ -200,20 +200,21 @@
   // Formulario: abre el cliente de correo con el mensaje (sin backend)
   function setupForm() {
     const form = $('#contactForm'), note = $('#formNote');
+    const noteClass = 'min-h-[1.4em] text-[.88rem]';
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const d = new FormData(form);
       const name = d.get('name').trim(), email = d.get('email').trim(), msg = d.get('message').trim();
       if (!name || !/^\S+@\S+\.\S+$/.test(email) || !msg) {
         note.textContent = 'Completa todos los campos con un correo válido.';
-        note.className = 'form__note is-error';
+        note.className = `${noteClass} text-[#f87171]`;
         return;
       }
       const subject = encodeURIComponent(`Contacto web: ${name}`);
       const body = encodeURIComponent(`${msg}\n\n— ${name} (${email})`);
       location.href = `mailto:${SITE.email}?subject=${subject}&body=${body}`;
       note.textContent = '¡Gracias! Se abrió tu cliente de correo para enviar el mensaje.';
-      note.className = 'form__note is-ok';
+      note.className = `${noteClass} text-[#22c55e]`;
       form.reset();
     });
   }
