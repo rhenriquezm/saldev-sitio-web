@@ -88,7 +88,7 @@
   .btn-ghost { @apply border-line hover:border-accent hover:bg-surface; }
 
   .icon-btn {
-    @apply grid size-[42px] place-items-center rounded-xl border border-line bg-surface hover:-translate-y-px hover:border-accent;
+    @apply grid size-[42px] place-items-center rounded-full border border-line bg-surface hover:-translate-y-px hover:border-accent;
     transition: border-color .2s, translate .2s;
   }
 
