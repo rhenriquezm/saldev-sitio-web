@@ -18,7 +18,7 @@
     document.title = SITE.title;
     $('#logo').innerHTML = `&lt;<span>${esc(SITE.logo)}</span>/&gt;`;
     $('#navList').innerHTML = SITE.nav
-      .map((n) => `<li><a href="${esc(n.href)}" class="nav-link relative block rounded-full px-3 py-1.5 text-[.88rem] lg:px-[.9rem] max-md:rounded-xl font-medium text-muted transition-colors hover:text-fg max-md:px-4 max-md:py-[.8rem] max-md:text-[1rem] [&.is-active]:bg-accent/15 [&.is-active]:text-fg">${esc(n.label)}</a></li>`).join('');
+      .map((n) => `<li><a href="${esc(n.href)}" class="nav-link block rounded-md px-2.5 py-1.5 text-[.82rem] text-muted transition-colors before:opacity-50 before:content-['~/'] hover:bg-fg/5 hover:text-fg max-md:rounded-xl max-md:px-4 max-md:py-[.8rem] max-md:text-[.95rem] [&.is-active]:bg-accent-2/10 [&.is-active]:text-accent-2 [&.is-active]:after:ml-0.5 [&.is-active]:after:animate-[blink_1s_steps(1)_infinite] [&.is-active]:after:content-['▍']">${esc(n.href.replace('#', ''))}</a></li>`).join('');
     $('#footerLogo').innerHTML = $('#logo').innerHTML;
     setText('footerTagline', SITE.hero.roles[0] || '');
     $('#footerNav').innerHTML = SITE.nav
