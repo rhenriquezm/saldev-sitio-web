@@ -97,6 +97,15 @@ const SITE = {
   // image: ruta opcional, p. ej. "img/proyecto1.jpg". Si se deja vacío se usa un degradado.
   projects: [
     {
+      title: "Boda Karen y Jorge",
+      category: "Web App",
+      description: "Sitio de invitación para una boda con cuenta regresiva, confirmación de asistencia, ubicación en el mapa y galería de fotos que los invitados suben escaneando un QR, con vista en vivo.",
+      tags: ["JavaScript", "Tailwind CSS", "Google Apps Script", "HTML"],
+      image: "img/boda-karen-jorge.svg",
+      demo: "",
+      repo: "https://github.com/rhenriquezm/matrijorgekaren-sitio-web"
+    },
+    {
       title: "Scala Propiedades",
       category: "Web App",
       description: "Sitio inmobiliario con catálogo de propiedades, formulario de contacto por correo y panel de administración para editar contenido, fotos y usuarios.",
