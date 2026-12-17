@@ -8,12 +8,12 @@ const { parseContact } = require('../src/validate');
 const ORIGIN = 'https://saldev.cl';
 const valid = { name: 'Ana', email: 'ana@correo.cl', message: 'Hola' };
 
-async function start(overrides = {}, t) {
+async function start(overrides = {}, t, verifier = null) {
   const sent = [];
   const config = loadConfig({ DRY_RUN: '1' });
   Object.assign(config.limits.perIp, { max: 1000 }, overrides.perIp);
   Object.assign(config.limits.global, { max: 1000 }, overrides.global);
-  const server = createServer({ config, mailer: { sendContact: async (m) => { sent.push(m); } }, log: { error() {} } });
+  const server = createServer({ config, verifier, mailer: { sendContact: async (m) => { sent.push(m); } }, log: { error() {} } });
   await new Promise((r) => server.listen(0, r));
   const url = `http://127.0.0.1:${server.address().port}/api/contacto`;
   const post = (body, headers = {}, raw) => fetch(url, {
@@ -105,7 +105,44 @@ test('ENV_LABEL se usa en el asunto y se valida', async () => {
 
 test('la configuración falla sin credenciales SMTP (salvo DRY_RUN)', () => {
   assert.throws(() => loadConfig({}), /SMTP_USER/);
-  assert.doesNotThrow(() => loadConfig({ SMTP_USER: 'a@saldev.cl', SMTP_PASS: 'x' }));
+  assert.throws(() => loadConfig({ SMTP_USER: 'a@saldev.cl', SMTP_PASS: 'x' }), /RECAPTCHA_SECRET/);
+  assert.doesNotThrow(() => loadConfig({ SMTP_USER: 'a@saldev.cl', SMTP_PASS: 'x', RECAPTCHA_SECRET: 's' }));
+  assert.throws(() => loadConfig({ DRY_RUN: '1', RECAPTCHA_MIN_SCORE: '2' }), /RECAPTCHA_MIN_SCORE/);
   assert.throws(() => loadConfig({ DRY_RUN: '1', CONTACT_TO: 'a@x.cl,b@y.cl' }), /CONTACT_TO/);
   assert.throws(() => loadConfig({ DRY_RUN: '1', ALLOWED_ORIGINS: 'https://saldev.cl/ruta' }), /ALLOWED_ORIGINS/);
+});
+
+test('con reCAPTCHA: sin token o rechazado no envía; aceptado sí', async (tt) => {
+  const seen = [];
+  const verifier = { verify: async (token) => { seen.push(token); return token === 'bueno' ? { ok: true, score: 0.9 } : { ok: false, reason: token === 'caido' ? 'unavailable' : 'score' }; } };
+  const t = await start({}, tt, verifier);
+  assert.equal((await t.post(valid)).status, 403);                           // sin token
+  assert.equal((await t.post({ ...valid, recaptcha: 'malo' })).status, 403);  // puntaje bajo
+  assert.equal((await t.post({ ...valid, recaptcha: 'caido' })).status, 503); // Google no responde
+  assert.equal((await t.post({ ...valid, recaptcha: { x: 1 } })).status, 403); // no es texto
+  assert.equal(t.sent.length, 0);
+  assert.equal((await t.post({ ...valid, recaptcha: 'bueno' })).status, 200);
+  assert.equal(t.sent.length, 1);
+  assert.equal(seen.includes('bueno'), true);
+});
+
+test('recaptcha.verify valida puntaje, acción y dominio, y falla cerrado', async () => {
+  const { createRecaptcha } = require('../src/recaptcha');
+  const config = loadConfig({ DRY_RUN: '1', RECAPTCHA_SECRET: 'secreto' });
+  const ok = { success: true, score: 0.9, action: 'contacto', hostname: 'saldev.cl' };
+  const make = (payload, status = 200) => createRecaptcha(config, async (url, opts) => {
+    assert.equal(opts.body.get('secret'), 'secreto');
+    assert.equal(opts.body.get('response'), 'tok');
+    return { ok: status === 200, status, json: async () => payload };
+  });
+  assert.equal((await make(ok).verify('tok')).ok, true);
+  assert.equal((await make({ ...ok, score: 0.2 }).verify('tok')).reason, 'score');
+  assert.equal((await make({ ...ok, action: 'otra' }).verify('tok')).reason, 'action');
+  assert.equal((await make({ ...ok, hostname: 'malo.com' }).verify('tok')).reason, 'hostname');
+  assert.equal((await make({ success: false }).verify('tok')).reason, 'invalid');
+  assert.equal((await make(ok, 500).verify('tok')).reason, 'unavailable');
+  assert.equal((await make(ok).verify('')).reason, 'missing');
+  const caido = createRecaptcha(config, async () => { throw new Error('red'); });
+  assert.equal((await caido.verify('tok')).reason, 'unavailable');
+  assert.equal(createRecaptcha(loadConfig({ DRY_RUN: '1' })), null);
 });

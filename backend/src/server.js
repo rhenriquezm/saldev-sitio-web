@@ -4,6 +4,7 @@
 const http = require('node:http');
 const { createLimiter } = require('./ratelimit');
 const { parseContact } = require('./validate');
+const { createRecaptcha } = require('./recaptcha');
 
 const ROUTES = new Set(['/api/contacto', '/contacto']);
 const SECURITY_HEADERS = {
@@ -13,7 +14,7 @@ const SECURITY_HEADERS = {
   'Referrer-Policy': 'no-referrer'
 };
 
-function createServer({ config, mailer, log = console }) {
+function createServer({ config, mailer, verifier = createRecaptcha(config), log = console }) {
   const perIp = createLimiter(config.limits.perIp);
   const global = createLimiter({ ...config.limits.global, maxKeys: 1 });
   const sweeper = setInterval(() => perIp.sweep(), 10 * 60e3);
@@ -89,6 +90,17 @@ function createServer({ config, mailer, log = console }) {
     const parsed = parseContact(data);
     if (!parsed.ok) return reply(res, 400, { ok: false, error: parsed.error }, origin);
     if (parsed.bot) return reply(res, 200, { ok: true }, origin); // se ignora en silencio
+
+    if (verifier) {
+      const token = typeof data.recaptcha === 'string' ? data.recaptcha.slice(0, 4096) : '';
+      const check = await verifier.verify(token);
+      if (!check.ok) {
+        log.error('reCAPTCHA rechazado:', check.reason, check.score ?? '');
+        return check.reason === 'unavailable'
+          ? reply(res, 503, { ok: false, error: 'No se pudo verificar el formulario. Intenta de nuevo.' }, origin)
+          : reply(res, 403, { ok: false, error: 'No pudimos verificar que no eres un robot.' }, origin);
+      }
+    }
 
     try {
       await mailer.sendContact(parsed.value);

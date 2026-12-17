@@ -16,6 +16,7 @@ test/             Pruebas (npm test)
 ## Seguridad incluida
 - Solo acepta `application/json` y, si viene `Origin`, solo el de `ALLOWED_ORIGINS`.
 - Valida y sanea todo; el correo no admite comas, comillas ni saltos de línea (sin inyección de cabeceras ni destinatarios extra).
+- reCAPTCHA v3: el token se verifica con Google (puntaje, acción y dominio) antes de enviar; si no se puede verificar, no se envía.
 - Máx. 5 mensajes por IP cada 15 min y 30 por hora en total.
 - Cuerpo máximo 10 KB, timeouts contra conexiones lentas, campo trampa anti-bots.
 - Contenido del mensaje escapado en el HTML del correo; los errores no filtran detalles ni datos del visitante.
@@ -32,7 +33,7 @@ Cada ambiente tiene **su propia app** y su propio sitio llama a su propia API (`
 
 1. Cuenta de correo exclusiva (p. ej. `formulario@saldev.cl`). No uses `_mainaccount` ni la contraseña de cPanel.
 2. *Setup Node.js App*: versión 20+, Production, startup file `app.js`, y root/URL según la tabla.
-3. Variables de la app: las de `.env.example`, con `SMTP_USER`, `SMTP_PASS`, el `ALLOWED_ORIGINS` de ese ambiente y `ENV_LABEL` (`DEV` en development, `QA` en qa, sin definir en production; el asunto queda "Contacto web DEV: nombre").
+3. Variables de la app: las de `.env.example`, con `SMTP_USER`, `SMTP_PASS`, el `ALLOWED_ORIGINS` de ese ambiente, `RECAPTCHA_SECRET` y `ENV_LABEL` (`DEV` en development, `QA` en qa, sin definir en production; el asunto queda "Contacto web DEV: nombre").
 4. GitHub: variable `BACKEND_SERVER_DIR` en cada environment (minúsculas y con `/` final).
 5. El workflow sube el backend al hacer push a la rama del ambiente. Tras cambiar dependencias, pulsa *Run NPM Install* en cPanel.
 
