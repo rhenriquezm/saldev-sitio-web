@@ -89,6 +89,20 @@ test('rutas y métodos', async (tt) => {
   assert.equal((await fetch(t.url, { method: 'OPTIONS', headers: { Origin: 'https://malo.com' } })).status, 403);
 });
 
+test('ENV_LABEL se usa en el asunto y se valida', async () => {
+  const sent = [];
+  const { createMailer } = require('../src/mailer');
+  const mk = (label) => {
+    const m = createMailer(loadConfig({ DRY_RUN: '1', ENV_LABEL: label }));
+    return m.sendContact({ name: 'Ana', email: 'ana@x.cl', message: 'hola' }).then((i) => JSON.parse(i.message).subject);
+  };
+  assert.equal(await mk('DEV'), 'Contacto web DEV: Ana');
+  assert.equal(await mk('QA'), 'Contacto web QA: Ana');
+  assert.equal(await mk(''), 'Contacto web: Ana');
+  assert.throws(() => loadConfig({ DRY_RUN: '1', ENV_LABEL: 'X\r\nBcc: a@b.cl' }), /ENV_LABEL/);
+  assert.equal(sent.length, 0);
+});
+
 test('la configuración falla sin credenciales SMTP (salvo DRY_RUN)', () => {
   assert.throws(() => loadConfig({}), /SMTP_USER/);
   assert.doesNotThrow(() => loadConfig({ SMTP_USER: 'a@saldev.cl', SMTP_PASS: 'x' }));
