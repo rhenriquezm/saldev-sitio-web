@@ -97,6 +97,15 @@ const SITE = {
   // image: ruta opcional, p. ej. "img/proyecto1.jpg". Si se deja vacío se usa un degradado.
   projects: [
     {
+      title: "Scala Propiedades",
+      category: "Web App",
+      description: "Sitio inmobiliario con catálogo de propiedades, formulario de contacto por correo y panel de administración para editar contenido, fotos y usuarios.",
+      tags: ["Node.js", "MySQL", "JavaScript", "HTML", "CSS"],
+      image: "img/scala-propiedades.svg",
+      demo: "https://scalapropiedades.cl",
+      repo: "https://github.com/rhenriquezm/scala-propiedades-sitio-web"
+    },
+    {
       title: "Monitor de presencia",
       category: "IoT",
       description: "Sensor ultrasónico en una Raspberry Pi que detecta el paso por un pasillo o puerta, guarda el historial, avisa al celular y se consulta desde una PWA.",
