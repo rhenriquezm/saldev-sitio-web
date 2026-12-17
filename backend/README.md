@@ -22,13 +22,13 @@ test/             Pruebas (npm test)
 - Las credenciales SMTP solo viven en variables de entorno del servidor, nunca en el repositorio.
 
 ## Despliegue en cPanel
-1. Crea una cuenta de correo **exclusiva** (p. ej. `formulario@saldev.cl`) en *Cuentas de correo*. No uses `_mainaccount` ni la contraseña de cPanel.
-2. Sube esta carpeta **fuera de `public_html`** (p. ej. `~/backend-contacto`). El workflow del sitio no la despliega; se sube aparte.
-3. *Setup Node.js App* → Create: versión 20 o superior, modo Production, Application root `backend-contacto`, Application URL `saldev.cl/api`, startup file `app.js`.
-4. En la misma pantalla, agrega las variables de `.env.example` (con `SMTP_USER` y `SMTP_PASS`) y pulsa *Run NPM Install*.
-5. Reinicia la app y prueba el formulario del sitio.
+Hay **una sola app** que atiende a producción, qa y dev (los tres sitios llaman a `https://saldev.cl/api/contacto`).
 
-Dev y QA: crea una app igual por subdominio y pon su origen en `ALLOWED_ORIGINS`.
+1. Cuenta de correo exclusiva para el formulario (p. ej. `formulario@saldev.cl`). No uses `_mainaccount` ni la contraseña de cPanel.
+2. *Setup Node.js App*: versión 20+, Production, Application root `backend`, URL `saldev.cl/api`, startup file `app.js`.
+3. Variables de entorno de la app: las de `.env.example`, con `SMTP_USER` y `SMTP_PASS`. `ALLOWED_ORIGINS` debe listar los tres sitios.
+4. GitHub: variable `BACKEND_SERVER_DIR` = `backend/` en el environment **production**.
+5. El workflow sube el backend solo al hacer push a `main`. Después de un cambio de dependencias, pulsa *Run NPM Install* en cPanel.
 
 ## Local
 ```bash

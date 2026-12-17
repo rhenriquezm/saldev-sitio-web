@@ -8,9 +8,9 @@ const SITE = {
   title: "SALDEV | Ingeniero de Software",
   logo: "dev",                      // texto dentro de  <dev/>
   email: "rodrigo.henriquez@saldev.cl",           // recibe los mensajes del formulario
-  // Ruta del backend que envía el correo (ver backend/README.md).
+  // Backend único que envía el correo (producción, qa y dev lo comparten; ver backend/README.md).
   // Si se deja vacía, el formulario abre el cliente de correo del visitante.
-  formEndpoint: "/api/contacto",
+  formEndpoint: "https://saldev.cl/api/contacto",
   footer: "© {year} SALDEV. Hecho con HTML, Tailwind CSS y JavaScript.",
 
   // ---------- Hero ----------

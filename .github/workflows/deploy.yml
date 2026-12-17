@@ -88,15 +88,17 @@ jobs:
           local-dir: ./dist/
           server-dir: ${{ vars.FTP_SERVER_DIR || secrets.FTP_SERVER_DIR || './' }}
 
+  # Un único backend (cPanel: carpeta "backend", URL saldev.cl/api) que atiende a producción, qa y dev.
+  # TEMPORAL (fase de pruebas): se despliega solo desde develop. Cuando funcione, volver a main
+  # (if: github.ref == 'refs/heads/main' y environment: production).
   deploy-backend:
     needs: build
-    if: github.event_name != 'pull_request' && contains(fromJSON('["refs/heads/main","refs/heads/release","refs/heads/develop"]'), github.ref)
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/develop'
     runs-on: ubuntu-latest
-    # Mismos ambientes que el sitio: cada uno con su propia carpeta de backend
     environment:
-      name: ${{ github.ref_name == 'main' && 'production' || github.ref_name == 'release' && 'qa' || 'development' }}
+      name: development
     concurrency:
-      group: deploy-backend-${{ github.ref_name }}
+      group: deploy-backend
       cancel-in-progress: false
     steps:
       - name: Exigir carpeta de destino del backend (fuera de public_html)
@@ -104,7 +106,7 @@ jobs:
           DIR: ${{ vars.BACKEND_SERVER_DIR || secrets.BACKEND_SERVER_DIR }}
         run: |
           if [ -z "$DIR" ]; then
-            echo "::error::Falta BACKEND_SERVER_DIR en el environment de la rama ${GITHUB_REF_NAME}"
+            echo "::error::Falta BACKEND_SERVER_DIR en el environment development"
             exit 1
           fi
           case "$DIR" in
