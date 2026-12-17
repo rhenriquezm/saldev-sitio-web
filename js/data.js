@@ -8,6 +8,9 @@ const SITE = {
   title: "SALDEV | Ingeniero de Software",
   logo: "dev",                      // texto dentro de  <dev/>
   email: "rodrigo.henriquez@saldev.cl",           // recibe los mensajes del formulario
+  // Clave pública de Web3Forms (web3forms.com → "Create Access Key" con el correo de arriba).
+  // Con clave, el formulario envía el mensaje directo a ese correo. Sin clave, abre el cliente de correo.
+  formKey: "5187889d-50c0-47f4-947f-1682cd612901",
   footer: "© {year} SALDEV. Hecho con HTML, Tailwind CSS y JavaScript.",
 
   // ---------- Hero ----------

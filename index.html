@@ -138,7 +138,8 @@
             <label class="grid gap-[.4rem] text-[.88rem] font-medium">Mensaje
               <textarea class="field" name="message" rows="5" required placeholder="Cuéntame sobre tu proyecto..."></textarea>
             </label>
-            <button class="btn btn-primary" type="submit">Enviar mensaje</button>
+            <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button class="btn btn-primary disabled:opacity-60" type="submit">Enviar mensaje</button>
             <p class="min-h-[1.4em] text-[.88rem]" id="formNote" role="status"></p>
           </form>
         </div>
