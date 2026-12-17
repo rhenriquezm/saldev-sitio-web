@@ -97,58 +97,13 @@ const SITE = {
   // image: ruta opcional, p. ej. "img/proyecto1.jpg". Si se deja vacío se usa un degradado.
   projects: [
     {
-      title: "Plataforma E-commerce",
-      category: "Web App",
-      description: "Tienda en línea con carrito, pagos con Stripe y panel de administración.",
-      tags: ["React", "Node.js", "PostgreSQL"],
-      image: "img/ecommerce.svg",
-      demo: "#",
-      repo: "#"
-    },
-    {
-      title: "Dashboard de Analítica",
-      category: "Web App",
-      description: "Visualización de métricas en tiempo real con gráficos interactivos.",
-      tags: ["Vue", "D3.js", "WebSockets"],
-      image: "img/analytics.svg",
-      demo: "#",
-      repo: "#"
-    },
-    {
-      title: "API de Gestión de Tareas",
-      category: "Backend",
-      description: "API REST documentada con autenticación JWT, roles y pruebas automáticas.",
-      tags: ["Node.js", "Express", "MongoDB"],
-      image: "img/api.svg",
+      title: "Monitor de presencia",
+      category: "IoT",
+      description: "Sensor ultrasónico en una Raspberry Pi que detecta el paso por un pasillo o puerta, guarda el historial, avisa al celular y se consulta desde una PWA.",
+      tags: ["Raspberry Pi", "Python", "FastAPI", "Vue", "TypeScript"],
+      image: "img/presence-monitor.svg",
       demo: "",
-      repo: "#"
-    },
-    {
-      title: "App Móvil de Fitness",
-      category: "Mobile",
-      description: "Aplicación multiplataforma para seguimiento de rutinas y progreso.",
-      tags: ["React Native", "Firebase"],
-      image: "img/fitness.svg",
-      demo: "#",
-      repo: "#"
-    },
-    {
-      title: "CLI de Automatización",
-      category: "Herramientas",
-      description: "Herramienta de línea de comandos que automatiza despliegues y tareas repetitivas.",
-      tags: ["Node.js", "TypeScript"],
-      image: "img/cli.svg",
-      demo: "",
-      repo: "#"
-    },
-    {
-      title: "Sitio Corporativo",
-      category: "Web App",
-      description: "Sitio web institucional responsivo, optimizado para SEO y velocidad.",
-      tags: ["HTML", "SCSS", "JavaScript"],
-      image: "img/corporate.svg",
-      demo: "#",
-      repo: "#"
+      repo: "https://github.com/rhenriquezm/presence-monitor-app"
     }
   ],
 
