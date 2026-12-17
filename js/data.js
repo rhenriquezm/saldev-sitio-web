@@ -8,6 +8,9 @@ const SITE = {
   title: "SALDEV | Ingeniero de Software",
   logo: "dev",                      // texto dentro de  <dev/>
   email: "rodrigo.henriquez@saldev.cl",           // recibe los mensajes del formulario
+  // Backend único que envía el correo (producción, qa y dev lo comparten; ver backend/README.md).
+  // Si se deja vacía, el formulario abre el cliente de correo del visitante.
+  formEndpoint: "https://saldev.cl/api/contacto",
   footer: "© {year} SALDEV. Hecho con HTML, Tailwind CSS y JavaScript.",
 
   // ---------- Hero ----------
@@ -96,6 +99,15 @@ const SITE = {
   // category: se usa para los filtros (se generan solos)
   // image: ruta opcional, p. ej. "img/proyecto1.jpg". Si se deja vacío se usa un degradado.
   projects: [
+    {
+      title: "CARMOI · Turnos de taxis",
+      category: "Web App",
+      description: "Tablero público de posiciones en vivo y panel de administración para gestionar los turnos de una flota de taxis, con sesiones seguras y base de datos SQLite.",
+      tags: ["Node.js", "SQLite", "JavaScript", "HTML", "CSS"],
+      image: "img/carmoi-turnos.svg",
+      demo: "",
+      repo: "https://github.com/rhenriquezm/carmoi-gestion-flota-app"
+    },
     {
       title: "Boda Karen y Jorge",
       category: "Web App",

@@ -1,0 +1,15 @@
+{
+  "name": "saldev-contacto-backend",
+  "version": "1.0.0",
+  "description": "Recibe el formulario de contacto de saldev.cl y lo envía por correo (SMTP)",
+  "private": true,
+  "main": "app.js",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node app.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "nodemailer": "^10.6.7"
+  }
+}
