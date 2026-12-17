@@ -10,6 +10,8 @@ function loadConfig(env = process.env) {
     port: int(env.PORT, 3001),
     dryRun: env.DRY_RUN === '1',
     to: env.CONTACT_TO || 'contacto@saldev.cl',
+    // Etiqueta del ambiente para el asunto (DEV, QA). Vacía en producción.
+    envLabel: (env.ENV_LABEL || '').trim(),
     origins: list(env.ALLOWED_ORIGINS, 'https://saldev.cl,https://www.saldev.cl'),
     // 1 = hay un proxy delante (Apache/LiteSpeed) y se confía en la última IP de X-Forwarded-For
     trustProxy: env.TRUST_PROXY !== '0',
@@ -29,6 +31,7 @@ function loadConfig(env = process.env) {
 
   const errors = [];
   const email = /^[^\s@<>(),;:"\\[\]]+@[^\s@<>(),;:"\\[\]]+\.[^\s@<>(),;:"\\[\]]+$/;
+  if (!/^[A-Za-z0-9 _-]{0,12}$/.test(config.envLabel)) errors.push('ENV_LABEL solo admite letras, números, espacios, guion y guion bajo (máx. 12)');
   if (!email.test(config.to)) errors.push('CONTACT_TO no es un correo válido');
   if (!config.dryRun && (!config.smtp.user || !config.smtp.pass)) errors.push('Faltan SMTP_USER y/o SMTP_PASS');
   if (config.origins.some((o) => !/^https?:\/\/[^/\s]+$/.test(o))) errors.push('ALLOWED_ORIGINS debe tener orígenes sin ruta, p. ej. https://saldev.cl');

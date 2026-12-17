@@ -32,7 +32,7 @@ Cada ambiente tiene **su propia app** y su propio sitio llama a su propia API (`
 
 1. Cuenta de correo exclusiva (p. ej. `formulario@saldev.cl`). No uses `_mainaccount` ni la contraseña de cPanel.
 2. *Setup Node.js App*: versión 20+, Production, startup file `app.js`, y root/URL según la tabla.
-3. Variables de la app: las de `.env.example`, con `SMTP_USER`, `SMTP_PASS` y el `ALLOWED_ORIGINS` de ese ambiente.
+3. Variables de la app: las de `.env.example`, con `SMTP_USER`, `SMTP_PASS`, el `ALLOWED_ORIGINS` de ese ambiente y `ENV_LABEL` (`DEV` en development, `QA` en qa, sin definir en production; el asunto queda "Contacto web DEV: nombre").
 4. GitHub: variable `BACKEND_SERVER_DIR` en cada environment (minúsculas y con `/` final).
 5. El workflow sube el backend al hacer push a la rama del ambiente. Tras cambiar dependencias, pulsa *Run NPM Install* en cPanel.
 
