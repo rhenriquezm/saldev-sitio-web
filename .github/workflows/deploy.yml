@@ -23,6 +23,11 @@ jobs:
       - run: npm run build
       - name: Validar sintaxis JS
         run: for f in js/*.js; do node --check "$f"; done
+      - name: Probar el backend
+        working-directory: backend
+        run: |
+          npm ci
+          npm test
       - name: Preparar archivos publicos
         run: |
           mkdir dist
@@ -33,6 +38,16 @@ jobs:
           name: site
           path: dist
           include-hidden-files: true
+      - name: Preparar backend (sin node_modules, pruebas ni secretos)
+        run: |
+          mkdir -p dist-backend/tmp
+          cp -r backend/app.js backend/package.json backend/package-lock.json backend/src dist-backend/
+          # Passenger reinicia la app cuando cambia tmp/restart.txt; el SHA lo cambia en cada despliegue
+          echo "$GITHUB_SHA" > dist-backend/tmp/restart.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: backend
+          path: dist-backend
 
   deploy:
     needs: build
@@ -72,3 +87,44 @@ jobs:
           security: strict
           local-dir: ./dist/
           server-dir: ${{ vars.FTP_SERVER_DIR || secrets.FTP_SERVER_DIR || './' }}
+
+  deploy-backend:
+    needs: build
+    if: github.event_name != 'pull_request' && contains(fromJSON('["refs/heads/main","refs/heads/release","refs/heads/develop"]'), github.ref)
+    runs-on: ubuntu-latest
+    # Mismos ambientes que el sitio: cada uno con su propia carpeta de backend
+    environment:
+      name: ${{ github.ref_name == 'main' && 'production' || github.ref_name == 'release' && 'qa' || 'development' }}
+    concurrency:
+      group: deploy-backend-${{ github.ref_name }}
+      cancel-in-progress: false
+    steps:
+      - name: Exigir carpeta de destino del backend (fuera de public_html)
+        env:
+          DIR: ${{ vars.BACKEND_SERVER_DIR || secrets.BACKEND_SERVER_DIR }}
+        run: |
+          if [ -z "$DIR" ]; then
+            echo "::error::Falta BACKEND_SERVER_DIR en el environment de la rama ${GITHUB_REF_NAME}"
+            exit 1
+          fi
+          case "$DIR" in
+            */) ;;
+            *) echo "::error::BACKEND_SERVER_DIR debe terminar en /"; exit 1 ;;
+          esac
+          case "$DIR" in
+            *public_html*) echo "::error::El backend no debe subirse dentro de public_html"; exit 1 ;;
+          esac
+      - uses: actions/download-artifact@v5
+        with:
+          name: backend
+          path: dist-backend
+      - name: Desplegar backend en cPanel por FTPS
+        uses: SamKirkland/FTP-Deploy-Action@8e83cea8672e3fbcbb9fdafff34debf6ae4c5f65 # v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          security: strict
+          local-dir: ./dist-backend/
+          server-dir: ${{ vars.BACKEND_SERVER_DIR || secrets.BACKEND_SERVER_DIR }}

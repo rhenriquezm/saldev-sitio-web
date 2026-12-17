@@ -212,7 +212,7 @@
     });
   }
 
-  // Formulario: envía el mensaje por Web3Forms (SITE.formKey) o, sin clave, abre el cliente de correo
+  // Formulario: envía el mensaje al backend (SITE.formEndpoint) o, sin ruta, abre el cliente de correo
   function setupForm() {
     const form = $('#contactForm'), note = $('#formNote'), submit = form.querySelector('[type=submit]');
     const noteClass = 'min-h-[1.4em] text-[.88rem]';
@@ -225,7 +225,7 @@
       if (!name || !/^\S+@\S+\.\S+$/.test(email) || !msg) return say('Completa todos los campos con un correo válido.', 'err');
       if (d.get('botcheck')) return; // trampa para bots
 
-      if (!SITE.formKey) {
+      if (!SITE.formEndpoint) {
         const subject = encodeURIComponent(`Contacto web: ${name}`);
         const body = encodeURIComponent(`${msg}\n\n— ${name} (${email})`);
         location.href = `mailto:${SITE.email}?subject=${subject}&body=${body}`;
@@ -236,16 +236,14 @@
       submit.disabled = true;
       say('Enviando…', 'wait');
       try {
-        const res = await fetch('https://api.web3forms.com/submit', {
+        const res = await fetch(SITE.formEndpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({
-            access_key: SITE.formKey, name, email, message: msg,
-            subject: `Contacto web: ${name}`, from_name: SITE.title
-          })
+          body: JSON.stringify({ name, email, message: msg })
         });
-        const out = await res.json();
-        if (!res.ok || !out.success) throw new Error(out.message || res.status);
+        const out = await res.json().catch(() => ({}));
+        if (res.status === 429) return say('Enviaste varios mensajes seguidos. Intenta más tarde.', 'err');
+        if (!res.ok || !out.ok) throw new Error(out.error || res.status);
         say('¡Gracias! Tu mensaje fue enviado, te responderé pronto.', 'ok');
         form.reset();
       } catch {
