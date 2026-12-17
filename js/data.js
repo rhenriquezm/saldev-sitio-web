@@ -97,6 +97,15 @@ const SITE = {
   // image: ruta opcional, p. ej. "img/proyecto1.jpg". Si se deja vacío se usa un degradado.
   projects: [
     {
+      title: "CARMOI · Turnos de taxis",
+      category: "Web App",
+      description: "Tablero público de posiciones en vivo y panel de administración para gestionar los turnos de una flota de taxis, con sesiones seguras y base de datos SQLite.",
+      tags: ["Node.js", "SQLite", "JavaScript", "HTML", "CSS"],
+      image: "img/carmoi-turnos.svg",
+      demo: "",
+      repo: "https://github.com/rhenriquezm/carmoi-gestion-flota-app"
+    },
+    {
       title: "Boda Karen y Jorge",
       category: "Web App",
       description: "Sitio de invitación para una boda con cuenta regresiva, confirmación de asistencia, ubicación en el mapa y galería de fotos que los invitados suben escaneando un QR, con vista en vivo.",
