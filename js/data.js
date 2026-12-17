@@ -11,6 +11,8 @@ const SITE = {
   // Ruta del backend de cada ambiente (mismo dominio del sitio; ver backend/README.md).
   // Si se deja vacía, el formulario abre el cliente de correo del visitante.
   formEndpoint: "/api/contacto",
+  // Clave PÚBLICA de reCAPTCHA v3 (la secreta va solo en las variables de la app en cPanel).
+  recaptchaSiteKey: "6LdQPkouAAAAAFNSSnhvGndz5utgZxq53B8KWY32",
   footer: "© {year} SALDEV. Hecho con HTML, Tailwind CSS y JavaScript.",
 
   // ---------- Hero ----------

@@ -212,12 +212,28 @@
     });
   }
 
+  // reCAPTCHA v3: el script de Google se carga solo cuando el visitante usa el formulario
+  let recaptchaLoading;
+  function loadRecaptcha() {
+    if (!SITE.recaptchaSiteKey) return Promise.resolve(null);
+    recaptchaLoading ??= new Promise((resolve, reject) => {
+      const el = document.createElement('script');
+      el.src = `https://www.google.com/recaptcha/api.js?render=${encodeURIComponent(SITE.recaptchaSiteKey)}`;
+      el.async = true;
+      el.onload = () => window.grecaptcha.ready(() => resolve(window.grecaptcha));
+      el.onerror = () => { recaptchaLoading = null; reject(new Error('recaptcha')); };
+      document.head.append(el);
+    });
+    return recaptchaLoading;
+  }
+
   // Formulario: envía el mensaje al backend (SITE.formEndpoint) o, sin ruta, abre el cliente de correo
   function setupForm() {
     const form = $('#contactForm'), note = $('#formNote'), submit = form.querySelector('[type=submit]');
     const noteClass = 'min-h-[1.4em] text-[.88rem]';
     const colors = { ok: 'text-[#22c55e]', err: 'text-[#f87171]', wait: 'text-muted' };
     const say = (text, kind) => { note.textContent = text; note.className = `${noteClass} ${colors[kind]}`; };
+    form.addEventListener('focusin', () => loadRecaptcha().catch(() => {}), { once: true });
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const d = new FormData(form);
@@ -236,13 +252,16 @@
       submit.disabled = true;
       say('Enviando…', 'wait');
       try {
+        const grecaptcha = await loadRecaptcha();
+        const recaptcha = grecaptcha ? await grecaptcha.execute(SITE.recaptchaSiteKey, { action: 'contacto' }) : undefined;
         const res = await fetch(SITE.formEndpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ name, email, message: msg })
+          body: JSON.stringify({ name, email, message: msg, recaptcha })
         });
         const out = await res.json().catch(() => ({}));
         if (res.status === 429) return say('Enviaste varios mensajes seguidos. Intenta más tarde.', 'err');
+        if (res.status === 403 && out.error) return say('No pudimos verificar que no eres un robot. Intenta de nuevo o escríbeme a ' + SITE.email + '.', 'err');
         if (!res.ok || !out.ok) throw new Error(out.error || res.status);
         say('¡Gracias! Tu mensaje fue enviado, te responderé pronto.', 'ok');
         form.reset();
