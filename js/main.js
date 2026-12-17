@@ -212,25 +212,45 @@
     });
   }
 
-  // Formulario: abre el cliente de correo con el mensaje (sin backend)
+  // Formulario: envía el mensaje al backend (SITE.formEndpoint) o, sin ruta, abre el cliente de correo
   function setupForm() {
-    const form = $('#contactForm'), note = $('#formNote');
+    const form = $('#contactForm'), note = $('#formNote'), submit = form.querySelector('[type=submit]');
     const noteClass = 'min-h-[1.4em] text-[.88rem]';
-    form.addEventListener('submit', (e) => {
+    const colors = { ok: 'text-[#22c55e]', err: 'text-[#f87171]', wait: 'text-muted' };
+    const say = (text, kind) => { note.textContent = text; note.className = `${noteClass} ${colors[kind]}`; };
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const d = new FormData(form);
       const name = d.get('name').trim(), email = d.get('email').trim(), msg = d.get('message').trim();
-      if (!name || !/^\S+@\S+\.\S+$/.test(email) || !msg) {
-        note.textContent = 'Completa todos los campos con un correo válido.';
-        note.className = `${noteClass} text-[#f87171]`;
-        return;
+      if (!name || !/^\S+@\S+\.\S+$/.test(email) || !msg) return say('Completa todos los campos con un correo válido.', 'err');
+      if (d.get('botcheck')) return; // trampa para bots
+
+      if (!SITE.formEndpoint) {
+        const subject = encodeURIComponent(`Contacto web: ${name}`);
+        const body = encodeURIComponent(`${msg}\n\n— ${name} (${email})`);
+        location.href = `mailto:${SITE.email}?subject=${subject}&body=${body}`;
+        say('¡Gracias! Se abrió tu cliente de correo para enviar el mensaje.', 'ok');
+        return form.reset();
       }
-      const subject = encodeURIComponent(`Contacto web: ${name}`);
-      const body = encodeURIComponent(`${msg}\n\n— ${name} (${email})`);
-      location.href = `mailto:${SITE.email}?subject=${subject}&body=${body}`;
-      note.textContent = '¡Gracias! Se abrió tu cliente de correo para enviar el mensaje.';
-      note.className = `${noteClass} text-[#22c55e]`;
-      form.reset();
+
+      submit.disabled = true;
+      say('Enviando…', 'wait');
+      try {
+        const res = await fetch(SITE.formEndpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ name, email, message: msg })
+        });
+        const out = await res.json().catch(() => ({}));
+        if (res.status === 429) return say('Enviaste varios mensajes seguidos. Intenta más tarde.', 'err');
+        if (!res.ok || !out.ok) throw new Error(out.error || res.status);
+        say('¡Gracias! Tu mensaje fue enviado, te responderé pronto.', 'ok');
+        form.reset();
+      } catch {
+        say(`No se pudo enviar. Escríbeme directamente a ${SITE.email}.`, 'err');
+      } finally {
+        submit.disabled = false;
+      }
     });
   }
 
