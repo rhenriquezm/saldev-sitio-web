@@ -32,6 +32,8 @@ jobs:
         run: |
           mkdir dist
           cp -r .htaccess index.html favicon.svg apple-touch-icon.png css js dist/
+          # SEO (DESACTIVADO): al activarlo, copiar tambien og-image.png robots.txt sitemap.xml
+          # cp og-image.png robots.txt sitemap.xml dist/
           if [ -d img ]; then cp -r img dist/; fi
       - uses: actions/upload-artifact@v4
         with:
@@ -77,6 +79,13 @@ jobs:
       - name: Ocultar dev y QA a buscadores
         if: github.ref_name != 'main'
         run: printf '\nHeader always set X-Robots-Tag "noindex, nofollow"\n' >> dist/.htaccess
+      # SEO (DESACTIVADO): descomentar junto con la copia de robots.txt y sitemap.xml del job build.
+      # Dev y QA no deben publicar el sitemap de produccion y deben bloquear el rastreo.
+      # - name: robots.txt restrictivo fuera de produccion
+      #   if: github.ref_name != 'main'
+      #   run: |
+      #     printf 'User-agent: *\nDisallow: /\n' > dist/robots.txt
+      #     rm -f dist/sitemap.xml
       - name: Desplegar en cPanel por FTPS
         uses: SamKirkland/FTP-Deploy-Action@8e83cea8672e3fbcbb9fdafff34debf6ae4c5f65 # v4.3.5
         with:
