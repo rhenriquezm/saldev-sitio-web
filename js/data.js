@@ -102,6 +102,15 @@ const SITE = {
   // image: ruta opcional, p. ej. "img/proyecto1.jpg". Si se deja vacío se usa un degradado.
   projects: [
     {
+      title: "Diario de hitos del bebé",
+      category: "Web App",
+      description: "PWA para registrar hitos, controles médicos y fotos, con curvas de crecimiento (OMS), rutina de sueño, blog, alertas por correo, historial en PDF y una página pública opcional.",
+      tags: ["React", "Node.js", "Express", "MySQL", "Tailwind CSS"],
+      image: "img/baby-journal.svg",
+      demo: "",
+      repo: "https://github.com/rhenriquezm/baby-journal-app"
+    },
+    {
       title: "CARMOI · Turnos de taxis",
       category: "Web App",
       description: "Tablero público de posiciones en vivo y panel de administración para gestionar los turnos de una flota de taxis, con sesiones seguras y base de datos SQLite.",
