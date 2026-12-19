@@ -5,37 +5,47 @@ Portafolio moderno en **HTML + Tailwind CSS + JavaScript** (sin frameworks de Ja
 ## Estructura
 
 ```
-index.html        Estructura de la página
-js/data.js        ✏️  TODO el contenido editable (textos, proyectos, skills...)
-js/main.js        Lógica (render, tema, menú, filtros, formulario)
-src/styles.css    Colores, fuentes y estilos compartidos de Tailwind
-css/main.css      CSS compilado (ya incluido, se abre sin build)
+frontend/                 Sitio estático (lo que se publica)
+  index.html              Estructura de la página
+  .htaccess               Cabeceras de seguridad (Apache)
+  assets/img/             Imágenes de proyectos
+  assets/icons/           favicon y apple-touch-icon
+  seo/                    og-image, robots.txt y sitemap.xml (SEO desactivado, no se publican)
+  src/styles.css          Colores, fuentes y estilos de Tailwind
+  css/main.css            CSS compilado (generado, no se edita)
+  js/theme.js             Aplica el tema antes de pintar
+  js/content/             Contenido editable: site.es.js, site.en.js, ui-text.js
+  js/app/                 core (utilidades e idioma), render, effects, form
+  js/main.js              Arranque y cambio de idioma
+backend/                  API del formulario de contacto (Node, ver backend/README.md)
+.github/workflows/        CI/CD (build, pruebas y despliegue por FTPS)
 ```
+
+Los scripts se cargan como scripts clásicos en este orden (ver el final de `index.html`): contenido, `app/*`, `main.js`. Comparten el objeto global `App`.
 
 ## Cómo personalizar
 
-1. **Contenido:** edita `js/data.js` (nombre, roles, redes, proyectos, experiencia, contacto, correo del formulario).
-2. **Colores y fuentes:** edita `src/styles.css` (bloque `@theme` y temas claro/oscuro). El resto del diseño son clases de Tailwind en `index.html` y `js/main.js`.
+1. **Contenido:** edita `frontend/js/content/site.es.js` (español) y `site.en.js` / `ui-text.js` (inglés y textos fijos).
+2. **Colores y fuentes:** edita `frontend/src/styles.css` (bloque `@theme` y temas claro/oscuro). El resto del diseño son clases de Tailwind en `index.html` y `js/app/render.js`.
 3. Recompila los estilos.
 
 ## Comandos
 
-Requiere Node 20+ (el proyecto usa 24, ver `.nvmrc`). `css/main.css` se genera: no lo edites a mano.
+Requiere Node 20+ (el proyecto usa 24, ver `.nvmrc`). `frontend/css/main.css` se genera: no lo edites a mano. Ejecuta los comandos dentro de `frontend/`:
 
 ```bash
+cd frontend
 npm install
 npm run dev     # compila y vigila cambios
 npm run build   # CSS minificado en css/main.css
 npm run serve   # servidor local
 ```
 
-También puedes abrir `index.html` directamente en el navegador.
-
 ## Notas
 
-- El formulario abre el cliente de correo (`mailto:`) sin backend. Para envío real, conecta Formspree, Netlify Forms o tu API.
-- Para imágenes de proyectos, guarda los archivos en `img/` y pon la ruta en el campo `image` de cada proyecto.
-- Cambia el título y la descripción SEO en `index.html`.
+- Con `formEndpoint` vacío el formulario abre el cliente de correo (`mailto:`); con él configurado envía al backend (`backend/`).
+- Para imágenes de proyectos, guarda los archivos en `frontend/assets/img/` y pon la ruta en el campo `image` de cada proyecto.
+- El SEO está desactivado hasta que el sitio esté listo (ver `.github/workflows/deploy.yml` y `frontend/seo/`).
 
 ## Despliegue (GitHub Actions → cPanel)
 

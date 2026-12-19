@@ -7,3 +7,5 @@ Cualquier cambio solicitado en este proyecto (código, contenido, estilos, backe
 El agente hace el cambio, ejecuta pruebas de funcionalidad y seguridad y, al final, pregunta si se sube a la rama `develop`. Nunca se hace commit ni push sin esa confirmación, y la única rama de destino es `develop`.
 
 Responde siempre en español.
+
+Estructura: `frontend/` (sitio estático; los comandos npm se ejecutan ahí), `backend/` (API del formulario) y `.github/workflows/` (CI/CD). Detalle en `README.md`.

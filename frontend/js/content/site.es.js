@@ -1,6 +1,6 @@
 /* ==========================================================================
-   CONTENIDO DEL SITIO  ·  Edita SOLO este archivo para personalizar la web.
-   No necesitas tocar el HTML ni el JS.
+   CONTENIDO DEL SITIO  ·  Edita este archivo (y site.en.js / ui-text.js para el inglés)
+   para personalizar la web. No necesitas tocar el HTML ni el JS.
    ========================================================================== */
 
 const SITE = {
@@ -99,14 +99,14 @@ const SITE = {
 
   // ---------- Proyectos ----------
   // category: se usa para los filtros (se generan solos)
-  // image: ruta opcional, p. ej. "img/proyecto1.jpg". Si se deja vacío se usa un degradado.
+  // image: ruta opcional, p. ej. "assets/img/proyecto1.jpg". Si se deja vacío se usa un degradado.
   projects: [
     {
       title: "Diario de hitos del bebé",
       category: "Web App",
       description: "PWA para registrar hitos, controles médicos y fotos, con curvas de crecimiento (OMS), rutina de sueño, blog, alertas por correo, historial en PDF y una página pública opcional.",
       tags: ["React", "Node.js", "Express", "MySQL", "Tailwind CSS"],
-      image: "img/baby-journal.svg",
+      image: "assets/img/baby-journal.svg",
       demo: "",
       repo: "https://github.com/rhenriquezm/baby-journal-app"
     },
@@ -115,7 +115,7 @@ const SITE = {
       category: "Web App",
       description: "Tablero público de posiciones en vivo y panel de administración para gestionar los turnos de una flota de taxis, con sesiones seguras y base de datos SQLite.",
       tags: ["Node.js", "SQLite", "JavaScript", "HTML", "CSS"],
-      image: "img/carmoi-turnos.svg",
+      image: "assets/img/carmoi-turnos.svg",
       demo: "",
       repo: "https://github.com/rhenriquezm/carmoi-gestion-flota-app"
     },
@@ -124,7 +124,7 @@ const SITE = {
       category: "Web App",
       description: "Sitio de invitación para una boda con cuenta regresiva, confirmación de asistencia, ubicación en el mapa y galería de fotos que los invitados suben escaneando un QR, con vista en vivo.",
       tags: ["JavaScript", "Tailwind CSS", "Google Apps Script", "HTML"],
-      image: "img/boda-karen-jorge.svg",
+      image: "assets/img/boda-karen-jorge.svg",
       demo: "",
       repo: "https://github.com/rhenriquezm/matrijorgekaren-sitio-web"
     },
@@ -133,7 +133,7 @@ const SITE = {
       category: "Web App",
       description: "Sitio inmobiliario con catálogo de propiedades, formulario de contacto por correo y panel de administración para editar contenido, fotos y usuarios.",
       tags: ["Node.js", "MySQL", "JavaScript", "HTML", "CSS"],
-      image: "img/scala-propiedades.svg",
+      image: "assets/img/scala-propiedades.svg",
       demo: "https://scalapropiedades.cl",
       repo: "https://github.com/rhenriquezm/scala-propiedades-sitio-web"
     },
@@ -142,7 +142,7 @@ const SITE = {
       category: "IoT",
       description: "Sensor ultrasónico en una Raspberry Pi que detecta el paso por un pasillo o puerta, guarda el historial, avisa al celular y se consulta desde una PWA.",
       tags: ["Raspberry Pi", "Python", "FastAPI", "Vue", "TypeScript"],
-      image: "img/presence-monitor.svg",
+      image: "assets/img/presence-monitor.svg",
       demo: "",
       repo: "https://github.com/rhenriquezm/presence-monitor-app"
     }
@@ -200,176 +200,4 @@ const SITE = {
     { label: "Experiencia",  href: "#experiencia" },
     { label: "Contacto",     href: "#contacto" }
   ]
-};
-
-/* ==========================================================================
-   TRADUCCIONES  ·  SITE (arriba) es el contenido en español (idioma por defecto).
-   SITE_EN solo define lo que cambia en inglés; el resto se hereda de SITE.
-   En listas de objetos usa {} para los elementos que no cambian.
-   UI_TEXT son los textos fijos del HTML (clave -> texto) y los mensajes del formulario.
-   ========================================================================== */
-
-const SITE_EN = {
-  title: "SALDEV | Software Engineer",
-  metaDescription: "Software developer portfolio: projects, experience and contact.",
-  footer: "© {year} SALDEV. Built with HTML, Tailwind CSS and JavaScript.",
-  hero: {
-    badge: "Available for new projects",
-    greeting: "Hi, I'm",
-    roles: ["Full Stack Developer", "Software Engineer", "Web Product Builder"],
-    description:
-      "I design and build fast, accessible and maintainable web applications. " +
-      "I focus on clean code and solving real problems.",
-    primaryCta:   { text: "View projects" },
-    secondaryCta: { text: "Contact me" }
-  },
-  stats: [
-    { label: "Years of experience" },
-    { label: "Projects delivered" },
-    { label: "Happy clients" },
-    { label: "Commits per year" }
-  ],
-  about: {
-    title: "I turn ideas into software that works",
-    paragraphs: [
-      "I'm a software developer with experience building digital products end to end: " +
-      "from architecture and backend to polished, fast interfaces.",
-      "I enjoy learning new technologies, working in a team and sharing knowledge. " +
-      "When I'm not coding, I like reading, playing sports and traveling."
-    ],
-    highlights: [
-      {},
-      { text: "Computer Science Engineering" },
-      { text: "Spanish (native) · English (advanced)" },
-      { text: "Focus on performance and accessibility" }
-    ]
-  },
-  skills: [{}, {}, { group: "Data & DevOps" }, { group: "Tools" }],
-  projects: [
-    { description: "PWA to track milestones, medical checkups and photos, with growth charts (WHO), sleep routine, blog, email alerts, PDF history and an optional public page." },
-    { title: "CARMOI · Taxi shifts", description: "Public live-position board and admin panel to manage the shifts of a taxi fleet, with secure sessions and a SQLite database." },
-    { title: "Karen and Jorge's Wedding", description: "Wedding invitation site with countdown, RSVP, map location and a photo gallery that guests upload by scanning a QR code, with a live view." },
-    { title: "Scala Propiedades", description: "Real estate site with a property catalog, email contact form and an admin panel to edit content, photos and users." },
-    { title: "Presence monitor", description: "Ultrasonic sensor on a Raspberry Pi that detects movement through a hallway or door, stores the history, notifies your phone and is queried from a PWA." }
-  ],
-  experience: [
-    {
-      role: "Senior Full Stack Developer",
-      company: "Tech Company Inc.",
-      period: "2023 — Present",
-      points: [
-        "I lead the development of a SaaS platform with over 10,000 users.",
-        "Cut load times by 40% by optimizing queries and caching.",
-        "Mentoring junior developers and reviewing code."
-      ]
-    },
-    {
-      role: "Web Developer",
-      company: "Digital Agency",
-      points: [
-        "Built custom websites and applications for more than 15 clients.",
-        "Implemented CI/CD pipelines and automated testing."
-      ]
-    },
-    {
-      role: "Junior Developer",
-      company: "Local Startup",
-      points: [
-        "Front-end feature development and API maintenance.",
-        "Took part in agile methodologies (Scrum)."
-      ]
-    }
-  ],
-  contact: {
-    title: "Shall we work together?",
-    text: "Tell me about your idea or project. I usually reply within 24 hours.",
-    links: [{ label: "Email" }, { label: "Phone" }, {}]
-  },
-  nav: [
-    { label: "Home" }, { label: "About" }, { label: "Skills" },
-    { label: "Projects" }, { label: "Experience" }, { label: "Contact" }
-  ]
-};
-
-const UI_TEXT = {
-  es: {
-    "meta.langName": "Español",
-    "lang.label": "Idioma",
-    "theme.toggle": "Cambiar tema",
-    "menu.open": "Abrir menú",
-    "nav.main": "Principal",
-    "nav.sections": "Secciones",
-    "about.eyebrow": "01 · Sobre mí",
-    "skills.eyebrow": "02 · Habilidades",
-    "skills.title": "Tecnologías con las que trabajo",
-    "projects.eyebrow": "03 · Proyectos",
-    "projects.title": "Cosas que he construido",
-    "projects.all": "Todos",
-    "projects.demo": "Demo",
-    "projects.code": "Código",
-    "experience.eyebrow": "04 · Experiencia",
-    "experience.title": "Trayectoria profesional",
-    "contact.eyebrow": "05 · Contacto",
-    "form.name": "Nombre",
-    "form.namePh": "Tu nombre",
-    "form.email": "Correo",
-    "form.emailPh": "tu@correo.com",
-    "form.message": "Mensaje",
-    "form.messagePh": "Cuéntame sobre tu proyecto...",
-    "form.submit": "Enviar mensaje",
-    "form.recaptcha1": "Este sitio está protegido por reCAPTCHA y se aplican la ",
-    "form.privacy": "Política de privacidad",
-    "form.recaptcha2": " y las ",
-    "form.terms": "Condiciones del servicio",
-    "form.recaptcha3": " de Google.",
-    "footer.top": "Volver arriba ↑",
-    "msg.invalid": "Completa todos los campos con un correo válido.",
-    "msg.mailto": "¡Gracias! Se abrió tu cliente de correo para enviar el mensaje.",
-    "msg.sending": "Enviando…",
-    "msg.rate": "Enviaste varios mensajes seguidos. Intenta más tarde.",
-    "msg.captcha": "No pudimos verificar que no eres un robot. Intenta de nuevo o escríbeme a {email}.",
-    "msg.ok": "¡Gracias! Tu mensaje fue enviado, te responderé pronto.",
-    "msg.fail": "No se pudo enviar. Escríbeme directamente a {email}.",
-    "mail.subject": "Contacto web: {name}"
-  },
-  en: {
-    "meta.langName": "English",
-    "lang.label": "Language",
-    "theme.toggle": "Toggle theme",
-    "menu.open": "Open menu",
-    "nav.main": "Main",
-    "nav.sections": "Sections",
-    "about.eyebrow": "01 · About me",
-    "skills.eyebrow": "02 · Skills",
-    "skills.title": "Technologies I work with",
-    "projects.eyebrow": "03 · Projects",
-    "projects.title": "Things I've built",
-    "projects.all": "All",
-    "projects.demo": "Demo",
-    "projects.code": "Code",
-    "experience.eyebrow": "04 · Experience",
-    "experience.title": "Professional background",
-    "contact.eyebrow": "05 · Contact",
-    "form.name": "Name",
-    "form.namePh": "Your name",
-    "form.email": "Email",
-    "form.emailPh": "you@email.com",
-    "form.message": "Message",
-    "form.messagePh": "Tell me about your project...",
-    "form.submit": "Send message",
-    "form.recaptcha1": "This site is protected by reCAPTCHA and the Google ",
-    "form.privacy": "Privacy Policy",
-    "form.recaptcha2": " and ",
-    "form.terms": "Terms of Service",
-    "form.recaptcha3": " apply.",
-    "footer.top": "Back to top ↑",
-    "msg.invalid": "Fill in all fields with a valid email.",
-    "msg.mailto": "Thanks! Your email client opened so you can send the message.",
-    "msg.sending": "Sending…",
-    "msg.rate": "You sent several messages in a row. Please try again later.",
-    "msg.captcha": "We couldn't verify you're not a robot. Try again or write to me at {email}.",
-    "msg.ok": "Thanks! Your message was sent, I'll reply soon.",
-    "msg.fail": "Could not send. Write to me directly at {email}.",
-    "mail.subject": "Website contact: {name}"
-  }
 };
