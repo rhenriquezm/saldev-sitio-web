@@ -13,24 +13,53 @@
   ));
   const setText = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
 
+  /* ---------- Idioma (es por defecto, en opcional) ---------- */
+  const LANGS = ['es', 'en'];
+  // Mezcla SITE_EN sobre SITE: los objetos se combinan por clave y las listas de objetos por posición
+  const merge = (base, over) => {
+    if (over === undefined) return base;
+    if (Array.isArray(base) && Array.isArray(over)) {
+      return base.some((x) => x && typeof x === 'object') ? base.map((x, i) => merge(x, over[i])) : over;
+    }
+    if (base && over && typeof base === 'object' && typeof over === 'object') {
+      const out = { ...base };
+      Object.keys(over).forEach((k) => { out[k] = merge(base[k], over[k]); });
+      return out;
+    }
+    return over;
+  };
+  function initialLang() {
+    let saved = null;
+    try { saved = localStorage.getItem('lang'); } catch { /* almacenamiento no disponible */ }
+    if (LANGS.includes(saved)) return saved;
+    const nav = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+    return /^en\b/i.test(nav) ? 'en' : 'es';
+  }
+  let lang = initialLang();
+  let S = SITE;
+  const t = (key, vars = {}) => (UI_TEXT[lang][key] ?? UI_TEXT.es[key] ?? key)
+    .replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
+
   /* ---------- Render ---------- */
   function renderGeneral() {
-    document.title = SITE.title;
-    $('#logo').innerHTML = `&lt;<span>${esc(SITE.logo)}</span>/&gt;`;
-    $('#navList').innerHTML = SITE.nav
+    document.title = S.title;
+    const md = $('meta[name="description"]');
+    if (md) md.setAttribute('content', S.metaDescription);
+    $('#logo').innerHTML = `&lt;<span>${esc(S.logo)}</span>/&gt;`;
+    $('#navList').innerHTML = S.nav
       .map((n) => `<li><a href="${esc(n.href)}" class="nav-link block rounded-md px-2.5 py-1.5 text-[.82rem] text-muted transition-colors before:opacity-50 before:content-['~/'] hover:bg-fg/5 hover:text-fg max-md:rounded-xl max-md:px-4 max-md:py-[.8rem] max-md:text-[.95rem] [&.is-active]:bg-accent-2/10 [&.is-active]:text-accent-2 [&.is-active]:after:ml-0.5 [&.is-active]:after:animate-[blink_1s_steps(1)_infinite] [&.is-active]:after:content-['▍']">${esc(n.href.replace('#', ''))}</a></li>`).join('');
     $('#footerLogo').innerHTML = $('#logo').innerHTML;
-    setText('footerTagline', SITE.hero.roles[0] || '');
-    $('#footerNav').innerHTML = SITE.nav
+    setText('footerTagline', S.hero.roles[0] || '');
+    $('#footerNav').innerHTML = S.nav
       .map((n) => `<li><a href="${esc(n.href)}" class="transition-colors hover:text-fg">${esc(n.label)}</a></li>`).join('');
-    $('#footerSocials').innerHTML = SITE.socials.map((x) =>
+    $('#footerSocials').innerHTML = S.socials.map((x) =>
       `<li><a href="${esc(x.url)}" target="_blank" rel="noopener" aria-label="${esc(x.label)}" title="${esc(x.label)}" class="grid size-9 place-items-center rounded-full border border-line font-mono text-[.78rem] transition-colors hover:border-accent hover:text-fg">${esc(x.short)}</a></li>`
     ).join('');
-    setText('footerText', SITE.footer.replace('{year}', new Date().getFullYear()));
+    setText('footerText', S.footer.replace('{year}', new Date().getFullYear()));
   }
 
   function renderHero() {
-    const h = SITE.hero;
+    const h = S.hero;
     setText('heroBadge', h.badge);
     setText('heroGreeting', h.greeting);
     setText('heroName', h.name);
@@ -39,12 +68,12 @@
     p.textContent = h.primaryCta.text;   p.href = h.primaryCta.href;
     s.textContent = h.secondaryCta.text; s.href = h.secondaryCta.href;
 
-    $('#heroSocials').innerHTML = SITE.socials.map((x) =>
+    $('#heroSocials').innerHTML = S.socials.map((x) =>
       `<li><a href="${esc(x.url)}" target="_blank" rel="noopener" aria-label="${esc(x.label)}" title="${esc(x.label)}" class="grid size-[42px] place-items-center rounded-xl border border-line font-mono text-[.85rem] font-medium text-muted transition-all hover:-translate-y-0.5 hover:border-accent hover:bg-accent hover:text-white">${esc(x.short)}</a></li>`
     ).join('');
 
     // Tarjeta de código
-    const c = SITE.codeCard;
+    const c = S.codeCard;
     const val = (v) => {
       if (Array.isArray(v)) return '[' + v.map((i) => `<span class="text-[#a5e075]">"${esc(i)}"</span>`).join(', ') + ']';
       if (typeof v === 'boolean') return `<span class="text-[#ffcb6b]">${v}</span>`;
@@ -58,7 +87,7 @@
   }
 
   function renderStats() {
-    $('#statsGrid').innerHTML = SITE.stats.map((s) => `
+    $('#statsGrid').innerHTML = S.stats.map((s) => `
       <div class="reveal box p-6 text-center">
         <strong class="text-gradient block text-[clamp(1.8rem,4vw,2.6rem)] font-extrabold"><span data-count="${Number(s.value)}">0</span>${esc(s.suffix)}</strong>
         <span class="text-[.9rem] text-muted">${esc(s.label)}</span>
@@ -74,14 +103,14 @@
   };
 
   function renderAbout() {
-    const a = SITE.about;
+    const a = S.about;
     setText('aboutTitle', a.title);
     $('#aboutText').innerHTML = a.paragraphs.map((t) => `<p>${esc(t)}</p>`).join('');
     $('#aboutList').innerHTML = a.highlights.map((h) => `<li class="flex items-center gap-[.8rem] rounded-[10px] border border-line bg-surface px-[1.1rem] py-[.9rem]"><svg class="size-5 shrink-0 text-accent-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[h.icon] || ''}</svg><span>${esc(h.text)}</span></li>`).join('');
   }
 
   function renderSkills() {
-    $('#skillsGrid').innerHTML = SITE.skills.map((g) => `
+    $('#skillsGrid').innerHTML = S.skills.map((g) => `
       <article class="card reveal p-7">
         <h3 class="mb-5 text-[1.1rem] font-bold">${esc(g.group)}</h3>
         ${g.items.map((i) => `
@@ -92,12 +121,14 @@
       </article>`).join('');
   }
 
-  function renderProjects(filter = 'Todos') {
-    const cats = ['Todos', ...new Set(SITE.projects.map((p) => p.category))];
+  let currentFilter = 'all';
+  function renderProjects(filter = currentFilter) {
+    currentFilter = filter;
+    const cats = ['all', ...new Set(S.projects.map((p) => p.category))];
     $('#projectFilters').innerHTML = cats.map((c) =>
-      `<button class="chip${c === filter ? ' is-active' : ''}" data-filter="${esc(c)}">${esc(c)}</button>`).join('');
+      `<button class="chip${c === filter ? ' is-active' : ''}" data-filter="${esc(c)}">${esc(c === 'all' ? t('projects.all') : c)}</button>`).join('');
 
-    const list = SITE.projects.filter((p) => filter === 'Todos' || p.category === filter);
+    const list = S.projects.filter((p) => filter === 'all' || p.category === filter);
     $('#projectsGrid').innerHTML = list.map((p) => `
       <article class="card reveal is-visible flex flex-col overflow-hidden">
         <div class="relative aspect-video bg-surface-2 bg-[linear-gradient(135deg,rgba(124,92,255,.85),rgba(34,211,238,.75))] bg-cover bg-center" ${p.image ? `style="background-image:url('${esc(p.image)}')"` : ''}>
@@ -108,15 +139,15 @@
           <p class="flex-1 text-[.95rem] text-muted">${esc(p.description)}</p>
           <ul class="flex flex-wrap gap-[.4rem]">${p.tags.map((t) => `<li class="rounded-md bg-accent-2/10 px-[.65rem] py-[.15rem] font-mono text-[.75rem] text-accent-2">${esc(t)}</li>`).join('')}</ul>
           <div class="flex gap-[1.2rem] text-[.9rem] font-semibold text-accent-2 [&>a]:underline-offset-4 [&>a:hover]:underline">
-            ${p.demo ? `<a href="${esc(p.demo)}" target="_blank" rel="noopener">Demo ↗</a>` : ''}
-            ${p.repo ? `<a href="${esc(p.repo)}" target="_blank" rel="noopener">Código ↗</a>` : ''}
+            ${p.demo ? `<a href="${esc(p.demo)}" target="_blank" rel="noopener">${esc(t('projects.demo'))} ↗</a>` : ''}
+            ${p.repo ? `<a href="${esc(p.repo)}" target="_blank" rel="noopener">${esc(t('projects.code'))} ↗</a>` : ''}
           </div>
         </div>
       </article>`).join('');
   }
 
   function renderExperience() {
-    $('#timeline').innerHTML = SITE.experience.map((e) => `
+    $('#timeline').innerHTML = S.experience.map((e) => `
       <li class="reveal relative pb-10 last:pb-0 before:absolute before:top-[.45rem] before:-left-8 before:size-3.5 before:rounded-full before:border-[3px] before:border-accent before:bg-alt before:content-['']">
         <span class="font-mono text-[.8rem] text-accent-2">${esc(e.period)}</span>
         <h3 class="mt-[.3rem] mb-[.7rem] text-[1.15rem] font-bold">${esc(e.role)} <small class="text-[.95rem] font-medium text-muted">· ${esc(e.company)}</small></h3>
@@ -125,17 +156,20 @@
   }
 
   function renderContact() {
-    setText('contactTitle', SITE.contact.title);
-    setText('contactText', SITE.contact.text);
-    $('#contactLinks').innerHTML = SITE.contact.links.map((l) =>
+    setText('contactTitle', S.contact.title);
+    setText('contactText', S.contact.text);
+    $('#contactLinks').innerHTML = S.contact.links.map((l) =>
       `<li class="grid gap-0.5"><span class="text-[.78rem] tracking-[.06em] text-muted uppercase">${esc(l.label)}</span><a class="font-semibold hover:text-accent-2" href="${esc(l.href)}">${esc(l.value)}</a></li>`).join('');
   }
 
   /* ---------- Interacciones ---------- */
   // Efecto de escritura para los roles
+  let typeTimer;
   function typeRoles() {
+    clearTimeout(typeTimer);
     const el = $('#heroRole');
-    const roles = SITE.hero.roles;
+    const roles = S.hero.roles;
+    el.textContent = '';
     if (!roles.length) return;
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = roles[0]; return; }
     let r = 0, i = 0, del = false;
@@ -146,7 +180,7 @@
       if (!del && i === word.length) { del = true; wait = 1600; }
       else if (del && i === 0) { del = false; r = (r + 1) % roles.length; wait = 400; }
       else i += del ? -1 : 1;
-      setTimeout(tick, wait);
+      typeTimer = setTimeout(tick, wait);
     })();
   }
 
@@ -189,12 +223,11 @@
       const open = nav.classList.toggle('is-open');
       btn.setAttribute('aria-expanded', String(open));
     });
-    $$('.nav-link').forEach((a) => a.addEventListener('click', close));
+    nav.addEventListener('click', (e) => { if (e.target.closest('.nav-link')) close(); });
 
-    const links = $$('.nav-link');
     const spy = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
-        if (e.isIntersecting) links.forEach((l) =>
+        if (e.isIntersecting) $$('.nav-link').forEach((l) =>
           l.classList.toggle('is-active', l.getAttribute('href') === '#' + e.target.id));
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
@@ -215,10 +248,10 @@
   // reCAPTCHA v3: el script de Google se carga solo cuando el visitante usa el formulario
   let recaptchaLoading;
   function loadRecaptcha() {
-    if (!SITE.recaptchaSiteKey) return Promise.resolve(null);
+    if (!S.recaptchaSiteKey) return Promise.resolve(null);
     recaptchaLoading ??= new Promise((resolve, reject) => {
       const el = document.createElement('script');
-      el.src = `https://www.google.com/recaptcha/api.js?render=${encodeURIComponent(SITE.recaptchaSiteKey)}`;
+      el.src = `https://www.google.com/recaptcha/api.js?render=${encodeURIComponent(S.recaptchaSiteKey)}`;
       el.async = true;
       el.onload = () => window.grecaptcha.ready(() => resolve(window.grecaptcha));
       el.onerror = () => { recaptchaLoading = null; reject(new Error('recaptcha')); };
@@ -227,7 +260,7 @@
     return recaptchaLoading;
   }
 
-  // Formulario: envía el mensaje al backend (SITE.formEndpoint) o, sin ruta, abre el cliente de correo
+  // Formulario: envía el mensaje al backend (S.formEndpoint) o, sin ruta, abre el cliente de correo
   function setupForm() {
     const form = $('#contactForm'), note = $('#formNote'), submit = form.querySelector('[type=submit]');
     const noteClass = 'min-h-[1.4em] text-[.88rem]';
@@ -238,52 +271,81 @@
       e.preventDefault();
       const d = new FormData(form);
       const name = d.get('name').trim(), email = d.get('email').trim(), msg = d.get('message').trim();
-      if (!name || !/^\S+@\S+\.\S+$/.test(email) || !msg) return say('Completa todos los campos con un correo válido.', 'err');
+      if (!name || !/^\S+@\S+\.\S+$/.test(email) || !msg) return say(t('msg.invalid'), 'err');
       if (d.get('botcheck')) return; // trampa para bots
 
-      if (!SITE.formEndpoint) {
-        const subject = encodeURIComponent(`Contacto web: ${name}`);
+      if (!S.formEndpoint) {
+        const subject = encodeURIComponent(t('mail.subject', { name }));
         const body = encodeURIComponent(`${msg}\n\n— ${name} (${email})`);
-        location.href = `mailto:${SITE.email}?subject=${subject}&body=${body}`;
-        say('¡Gracias! Se abrió tu cliente de correo para enviar el mensaje.', 'ok');
+        location.href = `mailto:${S.email}?subject=${subject}&body=${body}`;
+        say(t('msg.mailto'), 'ok');
         return form.reset();
       }
 
       submit.disabled = true;
-      say('Enviando…', 'wait');
+      say(t('msg.sending'), 'wait');
       try {
         const grecaptcha = await loadRecaptcha();
-        const recaptcha = grecaptcha ? await grecaptcha.execute(SITE.recaptchaSiteKey, { action: 'contacto' }) : undefined;
-        const res = await fetch(SITE.formEndpoint, {
+        const recaptcha = grecaptcha ? await grecaptcha.execute(S.recaptchaSiteKey, { action: 'contacto' }) : undefined;
+        const res = await fetch(S.formEndpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify({ name, email, message: msg, recaptcha })
         });
         const out = await res.json().catch(() => ({}));
-        if (res.status === 429) return say('Enviaste varios mensajes seguidos. Intenta más tarde.', 'err');
-        if (res.status === 403 && out.error) return say('No pudimos verificar que no eres un robot. Intenta de nuevo o escríbeme a ' + SITE.email + '.', 'err');
+        if (res.status === 429) return say(t('msg.rate'), 'err');
+        if (res.status === 403 && out.error) return say(t('msg.captcha', { email: S.email }), 'err');
         if (!res.ok || !out.ok) throw new Error(out.error || res.status);
-        say('¡Gracias! Tu mensaje fue enviado, te responderé pronto.', 'ok');
+        say(t('msg.ok'), 'ok');
         form.reset();
       } catch {
-        say(`No se pudo enviar. Escríbeme directamente a ${SITE.email}.`, 'err');
+        say(t('msg.fail', { email: S.email }), 'err');
       } finally {
         submit.disabled = false;
       }
     });
   }
 
+  // Aplica el idioma: contenido (SITE + SITE_EN), textos fijos del HTML y atributos
+  function applyLang() {
+    S = lang === 'en' ? merge(SITE, SITE_EN) : SITE;
+    document.documentElement.lang = lang;
+    $$('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
+    $$('[data-i18n-attr]').forEach((el) => {
+      el.dataset.i18nAttr.split(';').forEach((pair) => {
+        const [attr, key] = pair.split(':');
+        el.setAttribute(attr, t(key));
+      });
+    });
+    $$('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    renderGeneral();
+    renderHero();
+    renderStats();
+    renderAbout();
+    renderSkills();
+    renderProjects();
+    renderExperience();
+    renderContact();
+    typeRoles();
+    setupReveal();
+    $('#formNote').textContent = ''; // el mensaje anterior estaba en otro idioma
+  }
+
+  function setupLang() {
+    $('#langSwitch').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-lang]');
+      if (!b || !LANGS.includes(b.dataset.lang) || b.dataset.lang === lang) return;
+      lang = b.dataset.lang;
+      try { localStorage.setItem('lang', lang); } catch { /* ignorar */ }
+      applyLang();
+    });
+  }
+
   /* ---------- Init ---------- */
-  renderGeneral();
-  renderHero();
-  renderStats();
-  renderAbout();
-  renderSkills();
-  renderProjects();
-  renderExperience();
-  renderContact();
-  typeRoles();
-  setupReveal();
+  // La descripción en español es la del HTML; la inglesa viene de SITE_EN
+  SITE.metaDescription = $('meta[name="description"]')?.getAttribute('content') ?? '';
+  applyLang();
+  setupLang();
   setupTheme();
   setupNav();
   setupFilters();
