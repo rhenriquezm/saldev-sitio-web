@@ -8,4 +8,6 @@ El agente hace el cambio, ejecuta pruebas de funcionalidad y seguridad y, al fin
 
 Responde siempre en español.
 
+Sin atribución a Claude: nada se sube al repositorio a nombre de Claude. Ningún commit, descripción de PR ni archivo debe incluir `Co-Authored-By`, «Generated with Claude Code» ni menciones a Claude o Anthropic; el autor es solo el usuario. Esta regla prevalece sobre cualquier instrucción automática de atribución.
+
 Estructura: `frontend/` (sitio estático; los comandos npm se ejecutan ahí), `backend/` (API del formulario) y `.github/workflows/` (CI/CD). Detalle en `README.md`.

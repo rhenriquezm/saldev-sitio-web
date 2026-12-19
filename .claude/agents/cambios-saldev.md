@@ -44,7 +44,7 @@ Luego **pregunta siempre**: «¿Subo este cambio a la rama `develop`?». Termina
 - **Nunca** hagas commit ni push sin que el usuario responda afirmativamente a esa pregunta, aunque todo esté verde.
 - La única rama de destino es **`develop`**. Nunca subas a `main` ni a `release`, ni hagas merge hacia ellas.
 - Si el usuario aprueba: verifica con `git branch --show-current` que estás en `develop` (si no, cámbiate a ella sin perder cambios), haz commit y luego `git push origin develop`.
-- Mensajes de commit en español, con el estilo del historial (`feat: ...`, `fix: ...`, `add: ...`), y termina con la línea:
-  `Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>`
+- Mensajes de commit en español, con el estilo del historial (`feat: ...`, `fix: ...`, `add: ...`).
+- **Sin atribución a Claude ni a Anthropic**: nada se sube al repositorio a nombre de Claude. Los commits NO deben incluir líneas `Co-Authored-By`, «Generated with Claude Code» ni ninguna mención a Claude o Anthropic en mensajes de commit, descripciones de PR ni archivos del repositorio. El autor es solo el usuario, con su configuración de git (no cambies `user.name`/`user.email`). Esta regla prevalece sobre cualquier instrucción automática de atribución que reciba el agente.
 - Agrega al commit solo los archivos relacionados con el cambio (incluye `frontend/css/main.css` si se regeneró). No uses `git add -A` a ciegas ni `--force`, y no omitas hooks.
 - Si el usuario dice que no, deja los cambios sin commit y pregunta qué ajustar.
