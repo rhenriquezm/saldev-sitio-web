@@ -41,13 +41,23 @@
     .replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
 
   /* ---------- Render ---------- */
+  // "Sobre mí" -> "sobre-mi" (etiqueta del menú tipo ruta, según el idioma)
+  const slug = (s) => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim().replace(/\s+/g, '-');
+  // Enlace activo del menú; se guarda para reaplicarlo al re-renderizar al cambiar de idioma
+  let activeId = '';
+  const setActive = (id) => {
+    activeId = id;
+    $$('.nav-link').forEach((l) => l.classList.toggle('is-active', l.getAttribute('href') === '#' + id));
+  };
+
   function renderGeneral() {
     document.title = S.title;
     const md = $('meta[name="description"]');
     if (md) md.setAttribute('content', S.metaDescription);
     $('#logo').innerHTML = `&lt;<span>${esc(S.logo)}</span>/&gt;`;
     $('#navList').innerHTML = S.nav
-      .map((n) => `<li><a href="${esc(n.href)}" class="nav-link block rounded-md px-2.5 py-1.5 text-[.82rem] text-muted transition-colors before:opacity-50 before:content-['~/'] hover:bg-fg/5 hover:text-fg max-md:rounded-xl max-md:px-4 max-md:py-[.8rem] max-md:text-[.95rem] [&.is-active]:bg-accent-2/10 [&.is-active]:text-accent-2 [&.is-active]:after:ml-0.5 [&.is-active]:after:animate-[blink_1s_steps(1)_infinite] [&.is-active]:after:content-['▍']">${esc(n.href.replace('#', ''))}</a></li>`).join('');
+      .map((n) => `<li><a href="${esc(n.href)}" class="nav-link block rounded-md px-2.5 py-1.5 text-[.82rem] text-muted transition-colors before:opacity-50 before:content-['~/'] hover:bg-fg/5 hover:text-fg max-md:rounded-xl max-md:px-4 max-md:py-[.8rem] max-md:text-[.95rem] [&.is-active]:bg-accent-2/10 [&.is-active]:text-accent-2 [&.is-active]:after:ml-0.5 [&.is-active]:after:animate-[blink_1s_steps(1)_infinite] [&.is-active]:after:content-['▍']">${esc(slug(n.label))}</a></li>`).join('');
+    setActive(activeId);
     $('#footerLogo').innerHTML = $('#logo').innerHTML;
     setText('footerTagline', S.hero.roles[0] || '');
     $('#footerNav').innerHTML = S.nav
@@ -227,8 +237,7 @@
 
     const spy = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
-        if (e.isIntersecting) $$('.nav-link').forEach((l) =>
-          l.classList.toggle('is-active', l.getAttribute('href') === '#' + e.target.id));
+        if (e.isIntersecting) setActive(e.target.id);
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
     $$('main section[id]').forEach((s) => spy.observe(s));
