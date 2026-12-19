@@ -1,3 +1,7 @@
 node_modules/
 .DS_Store
 *.map
+dist/
+dist-backend/
+.env
+*.log

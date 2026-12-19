@@ -1,6 +1,6 @@
 /* ==========================================================================
-   CONTENIDO DEL SITIO  ·  Edita SOLO este archivo para personalizar la web.
-   No necesitas tocar el HTML ni el JS.
+   CONTENIDO DEL SITIO  ·  Edita este archivo (y site.en.js / ui-text.js para el inglés)
+   para personalizar la web. No necesitas tocar el HTML ni el JS.
    ========================================================================== */
 
 const SITE = {
@@ -99,14 +99,14 @@ const SITE = {
 
   // ---------- Proyectos ----------
   // category: se usa para los filtros (se generan solos)
-  // image: ruta opcional, p. ej. "img/proyecto1.jpg". Si se deja vacío se usa un degradado.
+  // image: ruta opcional, p. ej. "assets/img/proyecto1.jpg". Si se deja vacío se usa un degradado.
   projects: [
     {
       title: "Diario de hitos del bebé",
       category: "Web App",
       description: "PWA para registrar hitos, controles médicos y fotos, con curvas de crecimiento (OMS), rutina de sueño, blog, alertas por correo, historial en PDF y una página pública opcional.",
       tags: ["React", "Node.js", "Express", "MySQL", "Tailwind CSS"],
-      image: "img/baby-journal.svg",
+      image: "assets/img/baby-journal.svg",
       demo: "",
       repo: "https://github.com/rhenriquezm/baby-journal-app"
     },
@@ -115,7 +115,7 @@ const SITE = {
       category: "Web App",
       description: "Tablero público de posiciones en vivo y panel de administración para gestionar los turnos de una flota de taxis, con sesiones seguras y base de datos SQLite.",
       tags: ["Node.js", "SQLite", "JavaScript", "HTML", "CSS"],
-      image: "img/carmoi-turnos.svg",
+      image: "assets/img/carmoi-turnos.svg",
       demo: "",
       repo: "https://github.com/rhenriquezm/carmoi-gestion-flota-app"
     },
@@ -124,7 +124,7 @@ const SITE = {
       category: "Web App",
       description: "Sitio de invitación para una boda con cuenta regresiva, confirmación de asistencia, ubicación en el mapa y galería de fotos que los invitados suben escaneando un QR, con vista en vivo.",
       tags: ["JavaScript", "Tailwind CSS", "Google Apps Script", "HTML"],
-      image: "img/boda-karen-jorge.svg",
+      image: "assets/img/boda-karen-jorge.svg",
       demo: "",
       repo: "https://github.com/rhenriquezm/matrijorgekaren-sitio-web"
     },
@@ -133,7 +133,7 @@ const SITE = {
       category: "Web App",
       description: "Sitio inmobiliario con catálogo de propiedades, formulario de contacto por correo y panel de administración para editar contenido, fotos y usuarios.",
       tags: ["Node.js", "MySQL", "JavaScript", "HTML", "CSS"],
-      image: "img/scala-propiedades.svg",
+      image: "assets/img/scala-propiedades.svg",
       demo: "https://scalapropiedades.cl",
       repo: "https://github.com/rhenriquezm/scala-propiedades-sitio-web"
     },
@@ -142,7 +142,7 @@ const SITE = {
       category: "IoT",
       description: "Sensor ultrasónico en una Raspberry Pi que detecta el paso por un pasillo o puerta, guarda el historial, avisa al celular y se consulta desde una PWA.",
       tags: ["Raspberry Pi", "Python", "FastAPI", "Vue", "TypeScript"],
-      image: "img/presence-monitor.svg",
+      image: "assets/img/presence-monitor.svg",
       demo: "",
       repo: "https://github.com/rhenriquezm/presence-monitor-app"
     }
