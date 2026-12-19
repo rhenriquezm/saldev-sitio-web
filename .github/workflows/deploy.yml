@@ -19,10 +19,15 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
-      - run: npm ci
-      - run: npm run build
+          cache-dependency-path: frontend/package-lock.json
+      - name: Compilar estilos del sitio
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
       - name: Validar sintaxis JS
-        run: for f in js/*.js; do node --check "$f"; done
+        working-directory: frontend
+        run: for f in js/*.js js/*/*.js; do node --check "$f"; done
       - name: Probar el backend
         working-directory: backend
         run: |
@@ -31,10 +36,10 @@ jobs:
       - name: Preparar archivos publicos
         run: |
           mkdir dist
-          cp -r .htaccess index.html favicon.svg apple-touch-icon.png css js dist/
-          # SEO (DESACTIVADO): al activarlo, copiar tambien og-image.png robots.txt sitemap.xml
-          # cp og-image.png robots.txt sitemap.xml dist/
-          if [ -d img ]; then cp -r img dist/; fi
+          cd frontend
+          cp -r .htaccess index.html assets css js ../dist/
+          # SEO (DESACTIVADO): al activarlo, copiar tambien (a la raiz de dist) los archivos de frontend/seo
+          # cp seo/og-image.png seo/robots.txt seo/sitemap.xml ../dist/
       - uses: actions/upload-artifact@v4
         with:
           name: site
