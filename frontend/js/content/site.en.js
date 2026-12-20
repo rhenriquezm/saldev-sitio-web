@@ -7,24 +7,18 @@
 
 const SITE_EN = {
   title: "SALDEV | Software Engineer",
-  metaDescription: "Software developer portfolio: projects, experience and contact.",
+  metaDescription: "Software developer portfolio: projects and contact.",
   footer: "© {year} SALDEV. Built with HTML, Tailwind CSS and JavaScript.",
   hero: {
     badge: "Available for new projects",
     greeting: "Hi, I'm",
     roles: ["Full Stack Developer", "Software Engineer", "Web Product Builder"],
     description:
-      "I design and build fast, accessible and maintainable web applications. " +
-      "I focus on clean code and solving real problems.",
-    primaryCta:   { text: "View projects" },
-    secondaryCta: { text: "Contact me" }
+      "I build custom web applications (websites, admin panels, PWAs and hardware integrations) " +
+      "from idea to production: fast, accessible and easy to maintain.",
+    primaryCta:   { text: "Tell me about your project" },
+    secondaryCta: { text: "View projects" }
   },
-  stats: [
-    { label: "Years of experience" },
-    { label: "Projects delivered" },
-    { label: "Happy clients" },
-    { label: "Commits per year" }
-  ],
   about: {
     title: "I turn ideas into software that works",
     paragraphs: [
@@ -48,41 +42,13 @@ const SITE_EN = {
     { title: "Scala Propiedades", description: "Real estate site with a property catalog, email contact form and an admin panel to edit content, photos and users." },
     { title: "Presence monitor", description: "Ultrasonic sensor on a Raspberry Pi that detects movement through a hallway or door, stores the history, notifies your phone and is queried from a PWA." }
   ],
-  experience: [
-    {
-      role: "Senior Full Stack Developer",
-      company: "Tech Company Inc.",
-      period: "2023 — Present",
-      points: [
-        "I lead the development of a SaaS platform with over 10,000 users.",
-        "Cut load times by 40% by optimizing queries and caching.",
-        "Mentoring junior developers and reviewing code."
-      ]
-    },
-    {
-      role: "Web Developer",
-      company: "Digital Agency",
-      points: [
-        "Built custom websites and applications for more than 15 clients.",
-        "Implemented CI/CD pipelines and automated testing."
-      ]
-    },
-    {
-      role: "Junior Developer",
-      company: "Local Startup",
-      points: [
-        "Front-end feature development and API maintenance.",
-        "Took part in agile methodologies (Scrum)."
-      ]
-    }
-  ],
   contact: {
     title: "Shall we work together?",
     text: "Tell me about your idea or project. I usually reply within 24 hours.",
-    links: [{ label: "Email" }, { label: "Phone" }, {}]
+    links: [{ label: "Email" }, {}]
   },
   nav: [
     { label: "Home" }, { label: "About" }, { label: "Skills" },
-    { label: "Projects" }, { label: "Experience" }, { label: "Contact" }
+    { label: "Projects" }, { label: "Contact" }
   ]
 };

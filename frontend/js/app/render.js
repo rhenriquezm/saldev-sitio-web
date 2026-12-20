@@ -9,8 +9,27 @@
   let activeId = '';
   const setActive = (id) => {
     activeId = id;
-    $$('.nav-link').forEach((l) => l.classList.toggle('is-active', l.getAttribute('href') === '#' + id));
+    $$('.nav-link').forEach((l) => {
+      const on = l.getAttribute('href') === '#' + id;
+      l.classList.toggle('is-active', on);
+      if (on) l.setAttribute('aria-current', 'location'); else l.removeAttribute('aria-current');
+    });
   };
+  // Solo se aceptan enlaces http(s), mailto, tel, anclas o rutas relativas (nunca javascript:)
+  const safeUrl = (u) => (/^(https?:|mailto:|tel:|#|\/|[\w.-]+\/|[\w.-]+$)/i.test(String(u ?? '')) ? u : '#');
+  // Muestra u oculta una sección entera (p. ej. experiencia o testimonios sin datos)
+  const toggleSection = (id, show) => { const el = document.getElementById(id); if (el) el.hidden = !show; };
+  // Texto accesible para enlaces que abren otra pestaña
+  const newTab = () => `<span class="sr-only"> (${esc(t('a11y.newTab'))})</span>`;
+  // Íconos de redes (trazos SVG); sin ícono se usa el texto corto
+  const SOCIAL_ICONS = {
+    github: '<path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>',
+    linkedin: '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/>'
+  };
+  const socialInner = (x) => SOCIAL_ICONS[x.icon]
+    ? `<svg class="size-[1.15rem]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SOCIAL_ICONS[x.icon]}</svg>`
+    : esc(x.short);
+  const socialsOf = (S) => (S.socials || []).filter((x) => x.url);
 
   function renderGeneral() {
     const S = state.S;
@@ -24,9 +43,9 @@
     $('#footerLogo').innerHTML = $('#logo').innerHTML;
     setText('footerTagline', S.hero.roles[0] || '');
     $('#footerNav').innerHTML = S.nav
-      .map((n) => `<li><a href="${esc(n.href)}" class="transition-colors hover:text-fg">${esc(n.label)}</a></li>`).join('');
-    $('#footerSocials').innerHTML = S.socials.map((x) =>
-      `<li><a href="${esc(x.url)}" target="_blank" rel="noopener" aria-label="${esc(x.label)}" title="${esc(x.label)}" class="grid size-9 place-items-center rounded-full border border-line font-mono text-[.78rem] transition-colors hover:border-accent hover:text-fg">${esc(x.short)}</a></li>`
+      .map((n) => `<li><a href="${esc(n.href)}" class="inline-flex min-h-11 items-center transition-colors hover:text-fg">${esc(n.label)}</a></li>`).join('');
+    $('#footerSocials').innerHTML = socialsOf(S).map((x) =>
+      `<li><a href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener noreferrer" aria-label="${esc(x.label)} (${esc(t('a11y.newTab'))})" title="${esc(x.label)}" class="grid size-11 place-items-center rounded-full border border-line font-mono text-[.78rem] transition-colors hover:border-accent hover:text-fg">${socialInner(x)}</a></li>`
     ).join('');
     setText('footerText', S.footer.replace('{year}', new Date().getFullYear()));
   }
@@ -39,11 +58,16 @@
     setText('heroName', h.name);
     setText('heroDesc', h.description);
     const p = $('#ctaPrimary'), s = $('#ctaSecondary');
-    p.textContent = h.primaryCta.text;   p.href = h.primaryCta.href;
-    s.textContent = h.secondaryCta.text; s.href = h.secondaryCta.href;
+    p.textContent = h.primaryCta.text;   p.href = safeUrl(h.primaryCta.href);
+    s.textContent = h.secondaryCta.text; s.href = safeUrl(h.secondaryCta.href);
 
-    $('#heroSocials').innerHTML = S.socials.map((x) =>
-      `<li><a href="${esc(x.url)}" target="_blank" rel="noopener" aria-label="${esc(x.label)}" title="${esc(x.label)}" class="grid size-[42px] place-items-center rounded-xl border border-line font-mono text-[.85rem] font-medium text-muted transition-all hover:-translate-y-0.5 hover:border-accent hover:bg-accent hover:text-white">${esc(x.short)}</a></li>`
+    // CV opcional: el botón aparece solo si hay ruta en S.cv
+    const cv = $('#ctaCv');
+    cv.hidden = !S.cv;
+    if (S.cv) { cv.href = safeUrl(S.cv); cv.textContent = t('hero.cv'); }
+
+    $('#heroSocials').innerHTML = socialsOf(S).map((x) =>
+      `<li><a href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener noreferrer" aria-label="${esc(x.label)} (${esc(t('a11y.newTab'))})" title="${esc(x.label)}" class="grid size-11 place-items-center rounded-xl border border-line font-mono text-[.85rem] font-medium text-muted transition-all hover:-translate-y-0.5 hover:border-accent hover:bg-accent-fill hover:text-white">${socialInner(x)}</a></li>`
     ).join('');
 
     // Tarjeta de código
@@ -62,6 +86,7 @@
 
   function renderStats() {
     const S = state.S;
+    toggleSection('estadisticas', S.stats.length > 0); // sin cifras reales, la franja no se muestra
     $('#statsGrid').innerHTML = S.stats.map((s) => `
       <div class="reveal box p-6 text-center">
         <strong class="text-gradient block text-[clamp(1.8rem,4vw,2.6rem)] font-extrabold"><span data-count="${Number(s.value)}">0</span>${esc(s.suffix)}</strong>
@@ -85,47 +110,74 @@
     $('#aboutList').innerHTML = a.highlights.map((h) => `<li class="flex items-center gap-[.8rem] rounded-[10px] border border-line bg-surface px-[1.1rem] py-[.9rem]"><svg class="size-5 shrink-0 text-accent-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[h.icon] || ''}</svg><span>${esc(h.text)}</span></li>`).join('');
   }
 
+  // Habilidades agrupadas en chips (sin porcentajes: no son una medida verificable)
   function renderSkills() {
     const S = state.S;
     $('#skillsGrid').innerHTML = S.skills.map((g) => `
-      <article class="card reveal p-7">
-        <h3 class="mb-5 text-[1.1rem] font-bold">${esc(g.group)}</h3>
-        ${g.items.map((i) => `
-          <div class="not-first-of-type:mt-4">
-            <div class="mb-[.4rem] flex justify-between text-[.9rem]"><span>${esc(i.name)}</span><span class="font-mono text-muted">${Number(i.level)}%</span></div>
-            <div class="h-2 overflow-hidden rounded-full bg-surface-2"><i class="block h-full w-0 rounded-[inherit] bg-[linear-gradient(90deg,var(--color-accent),var(--color-accent-2))] transition-[width] delay-200 duration-[1200ms] ease-[cubic-bezier(.2,.8,.2,1)] [.is-visible_&]:w-(--level)" style="--level:${Number(i.level)}%"></i></div>
-          </div>`).join('')}
+      <article class="box reveal p-7">
+        <h3 class="mb-4 text-[1.1rem] font-bold">${esc(g.group)}</h3>
+        <ul class="flex flex-wrap gap-2">
+          ${g.items.map((i) => `<li class="rounded-full border border-line bg-surface-2 px-[.9rem] py-[.35rem] text-[.9rem]">${esc(i)}</li>`).join('')}
+        </ul>
       </article>`).join('');
   }
 
   let currentFilter = 'all';
-  function renderProjects(filter = currentFilter) {
-    const S = state.S;
-    currentFilter = filter;
-    const cats = ['all', ...new Set(S.projects.map((p) => p.category))];
-    $('#projectFilters').innerHTML = cats.map((c) =>
-      `<button class="chip${c === filter ? ' is-active' : ''}" data-filter="${esc(c)}">${esc(c === 'all' ? t('projects.all') : c)}</button>`).join('');
-
-    const list = S.projects.filter((p) => filter === 'all' || p.category === filter);
-    $('#projectsGrid').innerHTML = list.map((p) => `
+  const projectCard = (p) => {
+    const title = esc(p.title);
+    const link = (url, label) => url
+      ? `<a class="inline-flex min-h-11 items-center gap-1" href="${esc(safeUrl(url))}" target="_blank" rel="noopener noreferrer">${esc(label)}<span class="sr-only">: ${title} (${esc(t('a11y.newTab'))})</span><span aria-hidden="true">↗</span></a>`
+      : '';
+    return `
       <article class="card reveal is-visible flex flex-col overflow-hidden">
-        <div class="relative aspect-video bg-surface-2 bg-[linear-gradient(135deg,rgba(124,92,255,.85),rgba(34,211,238,.75))] bg-cover bg-center" ${p.image ? `style="background-image:url('${esc(p.image)}')"` : ''}>
-          <span class="absolute top-[.8rem] left-[.8rem] rounded-full bg-black/45 px-[.7rem] py-[.2rem] text-[.75rem] font-semibold text-white backdrop-blur-[6px]">${esc(p.category)}</span>
+        <div class="relative aspect-video overflow-hidden bg-surface-2 bg-[linear-gradient(135deg,rgba(124,92,255,.85),rgba(34,211,238,.75))]">
+          ${p.image ? `<img class="absolute inset-0 size-full object-cover" src="${esc(p.image)}" alt="${esc(t('projects.imgAlt', { title: p.title }))}" width="640" height="360" loading="lazy" decoding="async">` : ''}
+          <span class="absolute top-[.8rem] left-[.8rem] rounded-full bg-black/60 px-[.7rem] py-[.2rem] text-[.78rem] font-semibold text-white backdrop-blur-[6px]">${esc(p.category)}</span>
         </div>
         <div class="flex flex-1 flex-col gap-[.8rem] p-[1.4rem]">
-          <h3 class="text-[1.15rem] font-bold">${esc(p.title)}</h3>
+          <h3 class="text-[1.15rem] font-bold">${title}</h3>
           <p class="flex-1 text-[.95rem] text-muted">${esc(p.description)}</p>
-          <ul class="flex flex-wrap gap-[.4rem]">${p.tags.map((t) => `<li class="rounded-md bg-accent-2/10 px-[.65rem] py-[.15rem] font-mono text-[.75rem] text-accent-2">${esc(t)}</li>`).join('')}</ul>
+          ${p.impact ? `<p class="text-[.9rem] font-medium">${esc(p.impact)}</p>` : ''}
+          <ul class="flex flex-wrap gap-[.4rem]">${p.tags.map((tag) => `<li class="rounded-md bg-accent-2/10 px-[.65rem] py-[.15rem] font-mono text-[.8rem] text-accent-2">${esc(tag)}</li>`).join('')}</ul>
           <div class="flex gap-[1.2rem] text-[.9rem] font-semibold text-accent-2 [&>a]:underline-offset-4 [&>a:hover]:underline">
-            ${p.demo ? `<a href="${esc(p.demo)}" target="_blank" rel="noopener">${esc(t('projects.demo'))} ↗</a>` : ''}
-            ${p.repo ? `<a href="${esc(p.repo)}" target="_blank" rel="noopener">${esc(t('projects.code'))} ↗</a>` : ''}
+            ${link(p.demo, t('projects.demo'))}
+            ${link(p.repo, t('projects.code'))}
           </div>
         </div>
-      </article>`).join('');
+      </article>`;
+  };
+
+  // Dibuja los filtros y las tarjetas (al cargar o cambiar de idioma)
+  function renderProjects(filter = currentFilter) {
+    const S = state.S;
+    const cats = ['all', ...new Set(S.projects.map((p) => p.category))];
+    currentFilter = cats.includes(filter) ? filter : 'all';
+    const bar = $('#projectFilters');
+    bar.setAttribute('aria-label', t('projects.filter'));
+    bar.innerHTML = cats.map((c) =>
+      `<button type="button" class="chip${c === currentFilter ? ' is-active' : ''}" data-filter="${esc(c)}" aria-pressed="${c === currentFilter}">${esc(c === 'all' ? t('projects.all') : c)}</button>`).join('');
+    drawProjects();
+  }
+  function drawProjects(announce = false) {
+    const S = state.S;
+    const list = S.projects.filter((p) => currentFilter === 'all' || p.category === currentFilter);
+    $('#projectsGrid').innerHTML = list.map(projectCard).join('');
+    $('#projectsStatus').textContent = announce ? t('projects.count', { n: list.length, total: S.projects.length }) : '';
+  }
+  // Cambia el filtro sin recrear los botones, para no perder el foco del teclado
+  function setFilter(filter) {
+    currentFilter = filter;
+    $$('#projectFilters [data-filter]').forEach((b) => {
+      const on = b.dataset.filter === filter;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+    drawProjects(true);
   }
 
   function renderExperience() {
     const S = state.S;
+    toggleSection('experiencia', S.experience.length > 0); // sin experiencia real, la sección no se muestra
     $('#timeline').innerHTML = S.experience.map((e) => `
       <li class="reveal relative pb-10 last:pb-0 before:absolute before:top-[.45rem] before:-left-8 before:size-3.5 before:rounded-full before:border-[3px] before:border-accent before:bg-alt before:content-['']">
         <span class="font-mono text-[.8rem] text-accent-2">${esc(e.period)}</span>
@@ -134,14 +186,25 @@
       </li>`).join('');
   }
 
+  function renderTestimonials() {
+    const S = state.S;
+    const list = S.testimonials || [];
+    toggleSection('testimonios', list.length > 0); // solo con testimonios reales
+    $('#testimonialsGrid').innerHTML = list.map((q) => `
+      <figure class="box reveal flex flex-col gap-4 p-7">
+        <blockquote class="text-[1.02rem]">“${esc(q.quote)}”</blockquote>
+        <figcaption class="text-[.9rem] text-muted"><strong class="font-semibold text-fg">${esc(q.name)}</strong>${q.role ? ` · ${esc(q.role)}` : ''}</figcaption>
+      </figure>`).join('');
+  }
+
   function renderContact() {
     const S = state.S;
     setText('contactTitle', S.contact.title);
     setText('contactText', S.contact.text);
     $('#contactLinks').innerHTML = S.contact.links.map((l) =>
-      `<li class="grid gap-0.5"><span class="text-[.78rem] tracking-[.06em] text-muted uppercase">${esc(l.label)}</span><a class="font-semibold hover:text-accent-2" href="${esc(l.href)}">${esc(l.value)}</a></li>`).join('');
+      `<li class="grid gap-0.5"><span class="text-[.78rem] tracking-[.06em] text-muted uppercase">${esc(l.label)}</span><a class="inline-flex min-h-11 items-center font-semibold hover:text-accent-2" href="${esc(safeUrl(l.href))}"${/^https?:/i.test(l.href) ? ' target="_blank" rel="noopener noreferrer"' : ''}>${esc(l.value)}${/^https?:/i.test(l.href) ? newTab() : ''}</a></li>`).join('');
   }
 
 
-  Object.assign(App, { renderGeneral, renderHero, renderStats, renderAbout, renderSkills, renderProjects, renderExperience, renderContact, setActive });
+  Object.assign(App, { renderGeneral, renderHero, renderStats, renderAbout, renderSkills, renderProjects, renderExperience, renderTestimonials, renderContact, setActive, setFilter });
 })();

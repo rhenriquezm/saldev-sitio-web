@@ -23,17 +23,24 @@ const SITE = {
     // Los roles rotan con efecto de escritura
     roles: ["Desarrollador Full Stack", "Ingeniero de Software", "Creador de productos web"],
     description:
-      "Diseño y construyo aplicaciones web rápidas, accesibles y mantenibles. " +
-      "Me enfoco en código limpio y en resolver problemas reales.",
-    primaryCta:   { text: "Ver proyectos", href: "#proyectos" },
-    secondaryCta: { text: "Contáctame",    href: "#contacto" }
+      "Creo aplicaciones web a medida (sitios, paneles de administración, PWA e integraciones con hardware) " +
+      "desde la idea hasta producción: rápidas, accesibles y fáciles de mantener.",
+    // El botón principal lleva al contacto; el secundario, a los proyectos
+    primaryCta:   { text: "Cuéntame tu proyecto", href: "#contacto" },
+    secondaryCta: { text: "Ver proyectos",        href: "#proyectos" }
   },
 
+  // ---------- CV (opcional) ----------
+  // Pon aquí la ruta del PDF (p. ej. "assets/cv-rodrigo-henriquez.pdf"); si está vacío, el botón no se muestra.
+  cv: "",
+
   // ---------- Redes (icono = texto corto) ----------
+  // Solo se muestran las redes con url. Para agregar otra, descomenta y pon tu URL real.
+  // icon: github | linkedin (si no hay icono se usa el texto de "short")
   socials: [
-    { label: "GitHub",   short: "GH", url: "https://github.com/" },
-    { label: "LinkedIn", short: "in", url: "https://linkedin.com/in/tu-usuario" },
-    { label: "X",        short: "X",  url: "https://x.com/tu-usuario" }
+    { label: "GitHub", short: "GH", icon: "github", url: "https://github.com/rhenriquezm" }
+    // { label: "LinkedIn", short: "in", icon: "linkedin", url: "https://www.linkedin.com/in/TU-USUARIO" },
+    // { label: "X",        short: "X",  url: "https://x.com/TU-USUARIO" }
   ],
 
   // ---------- Tarjeta de código del hero ----------
@@ -48,13 +55,10 @@ const SITE = {
     }
   },
 
-  // ---------- Estadísticas ----------
-  stats: [
-    { value: 5,  suffix: "+", label: "Años de experiencia" },
-    { value: 30, suffix: "+", label: "Proyectos entregados" },
-    { value: 15, suffix: "+", label: "Clientes felices" },
-    { value: 10, suffix: "k", label: "Commits al año" }
-  ],
+  // ---------- Estadísticas (opcional) ----------
+  // Si la lista está vacía, la franja de estadísticas no se muestra. Agrega solo cifras reales y verificables.
+  // Ejemplo: { value: 5, suffix: "+", label: "Proyectos publicados" }
+  stats: [],
 
   // ---------- Sobre mí ----------
   about: {
@@ -73,32 +77,17 @@ const SITE = {
     ]
   },
 
-  // ---------- Habilidades (level: 0-100) ----------
+  // ---------- Habilidades (se muestran agrupadas, sin porcentajes) ----------
   skills: [
-    { group: "Frontend", items: [
-      { name: "HTML & CSS / SCSS", level: 95 },
-      { name: "JavaScript / TypeScript", level: 90 },
-      { name: "React / Vue", level: 85 }
-    ]},
-    { group: "Backend", items: [
-      { name: "Node.js / Express", level: 88 },
-      { name: "Python / Django", level: 75 },
-      { name: "APIs REST & GraphQL", level: 85 }
-    ]},
-    { group: "Datos & DevOps", items: [
-      { name: "PostgreSQL / MongoDB", level: 80 },
-      { name: "Docker & CI/CD", level: 75 },
-      { name: "AWS / Cloud", level: 70 }
-    ]},
-    { group: "Herramientas", items: [
-      { name: "Git & GitHub", level: 92 },
-      { name: "Testing (Jest, Cypress)", level: 78 },
-      { name: "Figma", level: 65 }
-    ]}
+    { group: "Frontend", items: ["HTML & CSS / SCSS", "JavaScript / TypeScript", "React / Vue", "Tailwind CSS"] },
+    { group: "Backend", items: ["Node.js / Express", "Python / Django", "APIs REST & GraphQL"] },
+    { group: "Datos & DevOps", items: ["PostgreSQL / MongoDB", "Docker & CI/CD", "AWS / Cloud"] },
+    { group: "Herramientas", items: ["Git & GitHub", "Testing (Jest, Cypress)", "Figma"] }
   ],
 
   // ---------- Proyectos ----------
   // category: se usa para los filtros (se generan solos)
+  // impact: opcional; una línea con el resultado real del proyecto (se muestra solo si la completas)
   // image: ruta opcional, p. ej. "assets/img/proyecto1.jpg". Si se deja vacío se usa un degradado.
   projects: [
     {
@@ -148,46 +137,25 @@ const SITE = {
     }
   ],
 
-  // ---------- Experiencia ----------
-  experience: [
-    {
-      role: "Desarrollador Full Stack Senior",
-      company: "Empresa Tecnológica S.A.",
-      period: "2023 — Presente",
-      points: [
-        "Lidero el desarrollo de una plataforma SaaS con más de 10.000 usuarios.",
-        "Reduje los tiempos de carga un 40% optimizando consultas y caché.",
-        "Mentoría a desarrolladores junior y revisión de código."
-      ]
-    },
-    {
-      role: "Desarrollador Web",
-      company: "Agencia Digital",
-      period: "2021 — 2023",
-      points: [
-        "Construí sitios y aplicaciones a medida para más de 15 clientes.",
-        "Implementé pipelines de CI/CD y pruebas automatizadas."
-      ]
-    },
-    {
-      role: "Desarrollador Junior",
-      company: "Startup Local",
-      period: "2019 — 2021",
-      points: [
-        "Desarrollo de funcionalidades front-end y mantenimiento de APIs.",
-        "Participación en metodologías ágiles (Scrum)."
-      ]
-    }
-  ],
+  // ---------- Experiencia (opcional) ----------
+  // Si la lista está vacía, la sección y su enlace del menú no se muestran. Agrega solo experiencia real
+  // (y su enlace en "nav": { label: "Experiencia", href: "#experiencia" }). Ejemplo:
+  // { role: "Cargo", company: "Empresa", period: "2023 — Presente", points: ["Logro o responsabilidad real."] }
+  experience: [],
+
+  // ---------- Testimonios (opcional) ----------
+  // Si la lista está vacía, la sección no se muestra. Solo con testimonios reales y autorizados:
+  // { quote: "Texto del testimonio.", name: "Nombre", role: "Cargo, Empresa" }
+  testimonials: [],
 
   // ---------- Contacto ----------
   contact: {
     title: "¿Trabajamos juntos?",
     text: "Cuéntame sobre tu idea o proyecto. Respondo normalmente en menos de 24 horas.",
     links: [
-      { label: "Correo",   value: "tu@correo.com",  href: "mailto:tu@correo.com" },
-      { label: "Teléfono", value: "+56 9 0000 0000", href: "tel:+56900000000" },
-      { label: "GitHub",   value: "github.com/", href: "https://github.com/" }
+      { label: "Correo", value: "rodrigo.henriquez@saldev.cl", href: "mailto:rodrigo.henriquez@saldev.cl" },
+      // { label: "Teléfono", value: "+56 9 XXXX XXXX", href: "tel:+569XXXXXXXX" },   // agrega tu número real
+      { label: "GitHub", value: "github.com/rhenriquezm", href: "https://github.com/rhenriquezm" }
     ]
   },
 
@@ -197,7 +165,6 @@ const SITE = {
     { label: "Sobre mí",     href: "#sobre-mi" },
     { label: "Habilidades",  href: "#habilidades" },
     { label: "Proyectos",    href: "#proyectos" },
-    { label: "Experiencia",  href: "#experiencia" },
     { label: "Contacto",     href: "#contacto" }
   ]
 };
