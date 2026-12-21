@@ -3,13 +3,34 @@
 @source "../index.html";
 @source "../js";
 
+/* Fuentes autoalojadas (variables, subconjunto latino): sin dependencias de Google Fonts */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('../assets/fonts/inter-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url('../assets/fonts/jetbrains-mono-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 /* dark: sigue al atributo data-theme, no a la preferencia del sistema */
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
 /* ---------- Colores y fuentes: cámbialos aquí ---------- */
 @theme inline {
   --color-accent: #7c5cff;
-  --color-accent-2: #22d3ee;
+  --color-accent-fill: #6446ec; /* fondos con texto blanco (contraste 5.8:1) */
+  --color-accent-2: var(--accent-2);
+  --color-ok: var(--ok);
+  --color-err: var(--err);
   --color-bg: var(--bg);
   --color-alt: var(--bg-alt);
   --color-surface: var(--surface);
@@ -27,6 +48,7 @@
   color-scheme: dark;
   --bg: #0b0d12; --bg-alt: #0f121a; --surface: #141824; --surface-2: #1a2030;
   --border: rgba(255, 255, 255, .08); --text: #e7eaf3; --text-muted: #9aa3b8;
+  --accent-2: #22d3ee; --ok: #4ade80; --err: #f87171;
   --shadow: 0 10px 40px rgba(0, 0, 0, .45); --glow: .35;
 }
 
@@ -34,6 +56,7 @@
   color-scheme: light;
   --bg: #f7f8fc; --bg-alt: #eef0f7; --surface: #ffffff; --surface-2: #f1f3fa;
   --border: rgba(15, 20, 40, .1); --text: #12162a; --text-muted: #5a6280;
+  --accent-2: #0e7490; --ok: #15803d; --err: #b91c1c; /* variantes oscuras para contraste AA sobre fondo claro */
   --shadow: 0 10px 30px rgba(30, 40, 90, .12); --glow: .18;
 }
 
@@ -46,7 +69,10 @@
   }
   button { cursor: pointer; }
   :focus-visible { outline: 2px solid var(--color-accent-2); outline-offset: 3px; border-radius: 6px; }
-  ::selection { background: var(--color-accent); color: #fff; }
+  ::selection { background: var(--color-accent-fill); color: #fff; }
+  /* Numeración automática de secciones: las ocultas (hidden) no cuentan */
+  main { counter-reset: sec; }
+  .eyebrow::before { counter-increment: sec; content: counter(sec, decimal-leading-zero) ' · '; }
 }
 
 @utility wrap {
@@ -68,8 +94,9 @@
 /* ---------- Piezas que se repiten ---------- */
 @layer components {
   /* Aparición al hacer scroll (main.js agrega is-visible) */
-  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
-  .reveal.is-visible { opacity: 1; transform: none; }
+  /* Solo se oculta si hay JavaScript (theme.js agrega la clase js); sin JS el contenido se ve */
+  .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+  .js .reveal.is-visible { opacity: 1; transform: none; }
 
   .card {
     @apply box;
@@ -78,17 +105,17 @@
   }
 
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border border-transparent px-6 py-[.8rem] text-[.95rem] font-semibold hover:-translate-y-0.5;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-transparent px-6 py-[.8rem] text-[.95rem] font-semibold hover:-translate-y-0.5;
     transition: translate .2s, box-shadow .2s, background .2s, border-color .2s;
   }
   .btn-primary {
-    @apply text-white shadow-[0_8px_24px_rgba(124,92,255,.4)] hover:shadow-[0_12px_32px_rgba(124,92,255,.55)];
-    background: linear-gradient(120deg, var(--color-accent), #6a47f0);
+    @apply text-white shadow-[0_8px_24px_rgba(100,70,236,.4)] hover:shadow-[0_12px_32px_rgba(100,70,236,.55)] disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60 disabled:shadow-none;
+    background: linear-gradient(120deg, #6446ec, #5636d8);
   }
   .btn-ghost { @apply border-line hover:border-accent hover:bg-surface; }
 
   .icon-btn {
-    @apply grid size-[42px] place-items-center rounded-full border border-line bg-surface hover:-translate-y-px hover:border-accent;
+    @apply grid size-11 place-items-center rounded-full border border-line bg-surface hover:-translate-y-px hover:border-accent;
     transition: border-color .2s, translate .2s;
   }
 
@@ -97,12 +124,17 @@
   .title { @apply mt-2 text-[clamp(1.7rem,4vw,2.5rem)] leading-[1.2] font-bold tracking-[-.02em]; }
 
   .chip {
-    @apply rounded-full border border-line px-[1.1rem] py-[.45rem] text-[.88rem] font-medium text-muted transition-all hover:border-accent hover:text-fg;
+    @apply min-h-11 rounded-full border border-line px-[1.1rem] py-[.45rem] text-[.88rem] font-medium text-muted transition-all hover:border-accent hover:text-fg;
   }
-  .chip.is-active { @apply border-accent bg-accent text-white; }
+  .chip.is-active { @apply border-accent-fill bg-accent-fill text-white; }
 
   .field {
-    @apply w-full resize-y rounded-[10px] border border-line bg-bg px-4 py-[.8rem] transition-[border-color,box-shadow] placeholder:text-muted placeholder:opacity-70 focus:border-accent focus:shadow-[0_0_0_3px_rgba(124,92,255,.25)] focus:outline-none;
+    @apply w-full resize-y rounded-[10px] border border-line bg-bg px-4 py-[.8rem] transition-[border-color,box-shadow] placeholder:text-muted focus:border-accent focus:shadow-[0_0_0_3px_rgba(124,92,255,.25)] focus:outline-none aria-invalid:border-err;
+  }
+
+  /* Enlace para saltar al contenido: visible solo al enfocarlo con el teclado */
+  .skip-link {
+    @apply fixed top-2 left-2 z-[200] -translate-y-[200%] rounded-full bg-accent-fill px-5 py-3 text-sm font-semibold text-white focus:translate-y-0;
   }
 }
 

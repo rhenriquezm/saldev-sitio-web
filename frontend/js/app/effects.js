@@ -1,7 +1,7 @@
 /* Interacciones: escritura de roles, aparición al scroll, tema, menú y filtros. */
 (function () {
   'use strict';
-  const { $, $$, state } = App;
+  const { $, $$, state, t } = App;
   /* ---------- Interacciones ---------- */
   // Efecto de escritura para los roles
   let typeTimer;
@@ -48,23 +48,41 @@
   }
 
   // Tema claro / oscuro
+  // La etiqueta del botón dice a qué tema cambiará (y se traduce con el idioma)
+  function updateThemeLabel() {
+    const dark = document.documentElement.dataset.theme === 'dark';
+    $('#themeToggle').setAttribute('aria-label', t(dark ? 'theme.toLight' : 'theme.toDark'));
+  }
   function setupTheme() {
     $('#themeToggle').addEventListener('click', () => {
       const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
       document.documentElement.dataset.theme = next;
-      localStorage.setItem('theme', next);
+      try { localStorage.setItem('theme', next); } catch { /* ignorar */ }
+      $('meta[name="theme-color"]')?.setAttribute('content', next === 'light' ? '#f7f8fc' : '#0b0d12');
+      updateThemeLabel();
     });
+    updateThemeLabel();
   }
 
   // Menú móvil + enlace activo + header con sombra
   function setupNav() {
     const btn = $('#menuBtn'), nav = $('#nav'), header = $('#header');
-    const close = () => { nav.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false'); };
+    const close = (refocus = false) => {
+      nav.classList.remove('is-open');
+      btn.setAttribute('aria-expanded', 'false');
+      if (refocus) btn.focus();
+    };
     btn.addEventListener('click', () => {
       const open = nav.classList.toggle('is-open');
       btn.setAttribute('aria-expanded', String(open));
     });
     nav.addEventListener('click', (e) => { if (e.target.closest('.nav-link')) close(); });
+    // Escape cierra el menú y devuelve el foco al botón; un clic fuera o pasar a escritorio también lo cierran
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('is-open')) close(true); });
+    document.addEventListener('click', (e) => {
+      if (nav.classList.contains('is-open') && !e.target.closest('#nav, #menuBtn')) close();
+    });
+    matchMedia('(min-width: 768px)').addEventListener('change', (m) => { if (m.matches) close(); });
 
     const spy = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
@@ -81,10 +99,10 @@
   function setupFilters() {
     $('#projectFilters').addEventListener('click', (e) => {
       const b = e.target.closest('[data-filter]');
-      if (b) App.renderProjects(b.dataset.filter);
+      if (b && b.getAttribute('aria-pressed') !== 'true') App.setFilter(b.dataset.filter);
     });
   }
 
 
-  Object.assign(App, { typeRoles, setupReveal, setupTheme, setupNav, setupFilters });
+  Object.assign(App, { typeRoles, setupReveal, setupTheme, setupNav, setupFilters, updateThemeLabel });
 })();

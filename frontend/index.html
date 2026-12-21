@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SALDEV | Desarrollador de Software</title>
-  <meta name="description" content="Portafolio de desarrollador de software: proyectos, experiencia y contacto.">
+  <meta name="description" content="Portafolio de desarrollador de software: proyectos y contacto.">
   <!-- SEO (DESACTIVADO hasta que el sitio este listo).
        Para activarlo: 1) borra el <title> y el <meta description> de arriba, 2) quita este comentario,
        3) descomenta los pasos SEO en .github/workflows/deploy.yml, 4) pon el mismo titulo en SITE.title de js/data.js,
@@ -65,68 +65,79 @@
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/icons/apple-touch-icon.png" type="image/png" sizes="180x180">
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <!-- Fuentes autoalojadas (se declaran en src/styles.css) -->
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/main.css">
   <script src="js/theme.js"></script>
 </head>
 <body>
+  <a href="#contenido" class="skip-link" data-i18n="nav.skip">Saltar al contenido</a>
   <div class="bg-glow pointer-events-none fixed inset-0 -z-10" aria-hidden="true"></div>
 
   <header class="group/header fixed inset-x-0 top-0 z-100 h-(--header-h) pt-2" id="header">
     <!-- El vidrio va en ::before para no afectar la posición del menú móvil -->
     <div class="wrap relative isolate flex h-14 items-center justify-between rounded-2xl px-3 before:absolute before:inset-0 before:-z-10 before:rounded-[inherit] before:border before:border-line before:bg-[color-mix(in_srgb,var(--surface)_85%,transparent)] before:backdrop-blur-[14px] before:transition-shadow before:duration-300 group-[.is-scrolled]/header:before:shadow-[0_8px_30px_rgba(0,0,0,.14)]">
-      <a href="#inicio" class="font-mono text-[1.15rem] font-medium [&>span]:text-gradient [&>span]:font-bold" id="logo">&lt;<span>dev</span>/&gt;</a>
+      <a href="#inicio" class="inline-flex min-h-11 items-center font-mono text-[1.15rem] font-medium [&>span]:text-gradient [&>span]:font-bold" id="logo">&lt;<span>dev</span>/&gt;</a>
       <nav data-i18n-attr="aria-label:nav.main" class="font-mono max-md:invisible max-md:pointer-events-none max-md:absolute max-md:inset-x-0 max-md:top-[calc(100%+.5rem)] max-md:-translate-y-2 max-md:rounded-2xl max-md:border max-md:border-line max-md:bg-bg max-md:p-2 max-md:opacity-0 max-md:shadow-[var(--shadow)] max-md:transition-[translate,opacity,visibility] max-md:duration-300 max-md:[&.is-open]:visible max-md:[&.is-open]:pointer-events-auto max-md:[&.is-open]:translate-y-0 max-md:[&.is-open]:opacity-100" id="nav" aria-label="Principal">
         <ul class="flex gap-0.5 max-md:flex-col" id="navList"></ul>
       </nav>
-      <div class="flex gap-[.6rem]">
+      <div class="flex items-center gap-[.6rem]">
         <div class="flex items-center rounded-full border border-line bg-surface p-0.5 font-mono text-[.75rem] font-semibold" role="group" id="langSwitch" data-i18n-attr="aria-label:lang.label" aria-label="Idioma">
-          <button type="button" class="rounded-full px-2.5 py-1.5 text-muted transition-colors hover:text-fg aria-pressed:bg-accent aria-pressed:text-white" data-lang="es" lang="es" aria-pressed="true" title="Español">ES</button>
-          <button type="button" class="rounded-full px-2.5 py-1.5 text-muted transition-colors hover:text-fg aria-pressed:bg-accent aria-pressed:text-white" data-lang="en" lang="en" aria-pressed="false" title="English">EN</button>
+          <button type="button" class="rounded-full min-h-10 min-w-10 px-2.5 py-1.5 text-muted transition-colors hover:text-fg aria-pressed:bg-accent-fill aria-pressed:text-white" data-lang="es" lang="es" aria-pressed="true" title="Español">ES</button>
+          <button type="button" class="rounded-full min-h-10 min-w-10 px-2.5 py-1.5 text-muted transition-colors hover:text-fg aria-pressed:bg-accent-fill aria-pressed:text-white" data-lang="en" lang="en" aria-pressed="false" title="English">EN</button>
         </div>
-        <button class="icon-btn" id="themeToggle" data-i18n-attr="aria-label:theme.toggle" aria-label="Cambiar tema">
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Cambiar tema">
           <svg class="hidden size-5 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
           <svg class="size-5 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
         </button>
-        <button class="icon-btn group relative md:hidden" id="menuBtn" data-i18n-attr="aria-label:menu.open" aria-label="Abrir menú" aria-expanded="false">
+        <button type="button" class="icon-btn group relative md:hidden" id="menuBtn" data-i18n-attr="aria-label:menu.open" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
           <span class="absolute h-0.5 w-[18px] -translate-y-1 rounded-xs bg-current transition-[translate,rotate] duration-300 group-aria-expanded:translate-y-0 group-aria-expanded:rotate-45"></span><span class="absolute h-0.5 w-[18px] translate-y-1 rounded-xs bg-current transition-[translate,rotate] duration-300 group-aria-expanded:translate-y-0 group-aria-expanded:-rotate-45"></span>
         </button>
       </div>
     </div>
   </header>
 
-  <main>
+  <main id="contenido">
+    <noscript>
+      <div class="wrap pt-[calc(var(--header-h)+1rem)] text-center text-muted">
+        <p>Esta página necesita JavaScript para mostrar proyectos y habilidades. Escríbeme a <a class="underline" href="mailto:rodrigo.henriquez@saldev.cl">rodrigo.henriquez@saldev.cl</a> o visita <a class="underline" href="https://github.com/rhenriquezm" rel="noopener noreferrer">GitHub</a>.</p>
+        <p lang="en">This page needs JavaScript to show projects and skills. Email me at <a class="underline" href="mailto:rodrigo.henriquez@saldev.cl">rodrigo.henriquez@saldev.cl</a> or visit <a class="underline" href="https://github.com/rhenriquezm" rel="noopener noreferrer">GitHub</a>.</p>
+      </div>
+    </noscript>
     <!-- HERO -->
     <section class="flex min-h-svh items-center pt-[calc(var(--header-h)+2rem)] pb-12" id="inicio">
       <div class="wrap grid grid-cols-[minmax(0,1fr)] items-center gap-12 lg:grid-cols-[1.15fr_.85fr]">
-        <div class="reveal">
-          <span class="inline-flex items-center gap-[.6rem] rounded-full border border-line bg-surface px-[.9rem] py-[.35rem] text-[.82rem] font-medium text-muted before:size-2 before:animate-[dot-pulse_2s_infinite] before:rounded-full before:bg-[#22c55e] before:shadow-[0_0_0_0_rgba(34,197,94,.6)] before:content-['']" id="heroBadge"></span>
+        <!-- Contenido en español pre-renderizado (visible antes de que cargue JS; main.js lo reemplaza según el idioma).
+             Mantenerlo sincronizado con js/content/site.es.js -->
+        <div>
+          <span class="inline-flex items-center gap-[.6rem] rounded-full border border-line bg-surface px-[.9rem] py-[.35rem] text-[.82rem] font-medium text-muted before:size-2 before:animate-[dot-pulse_2s_infinite] before:rounded-full before:bg-[#22c55e] before:shadow-[0_0_0_0_rgba(34,197,94,.6)] before:content-['']" id="heroBadge">Disponible para nuevos proyectos</span>
           <h1 class="mt-5 text-[clamp(2.4rem,7vw,4.5rem)] leading-[1.05] font-extrabold tracking-[-.03em] [&>span]:block">
-            <span id="heroGreeting"></span>
-            <span class="text-gradient" id="heroName"></span>
+            <span id="heroGreeting">Hola, soy</span>
+            <span class="text-gradient" id="heroName">Rodrigo Henríquez M.</span>
           </h1>
-          <p class="mt-4 min-h-[1.6em] font-mono text-[clamp(1rem,2.4vw,1.35rem)] text-accent-2"><span id="heroRole"></span><span class="ml-0.5 animate-[blink_1s_steps(2)_infinite]" aria-hidden="true">|</span></p>
-          <p class="mt-5 max-w-[52ch] text-[1.1rem] text-muted" id="heroDesc"></p>
+          <p class="mt-4 min-h-[1.6em] font-mono text-[clamp(1rem,2.4vw,1.35rem)] text-accent-2"><span id="heroRole">Desarrollador Full Stack</span><span class="ml-0.5 animate-[blink_1s_steps(2)_infinite]" aria-hidden="true">|</span></p>
+          <p class="mt-5 max-w-[52ch] text-[1.1rem] text-muted" id="heroDesc">Creo aplicaciones web a medida (sitios, paneles de administración, PWA e integraciones con hardware) desde la idea hasta producción: rápidas, accesibles y fáciles de mantener.</p>
           <div class="mt-8 flex flex-wrap gap-[.8rem]">
-            <a class="btn btn-primary" id="ctaPrimary" href="#proyectos"></a>
-            <a class="btn btn-ghost" id="ctaSecondary" href="#contacto"></a>
+            <a class="btn btn-primary" id="ctaPrimary" href="#contacto">Cuéntame tu proyecto</a>
+            <a class="btn btn-ghost" id="ctaSecondary" href="#proyectos">Ver proyectos</a>
+            <a class="btn btn-ghost" id="ctaCv" href="#" download hidden></a>
           </div>
-          <ul class="mt-8 flex gap-[.6rem]" id="heroSocials"></ul>
+          <ul class="mt-8 flex gap-[.6rem]" id="heroSocials"><li><a href="https://github.com/rhenriquezm" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub" class="grid size-11 place-items-center rounded-xl border border-line font-mono text-[.85rem] font-medium text-muted transition-all hover:-translate-y-0.5 hover:border-accent hover:bg-accent-fill hover:text-white">GH</a></li></ul>
         </div>
 
-        <div class="reveal" aria-hidden="true">
-          <div class="box animate-[float_6s_ease-in-out_infinite] overflow-hidden shadow-[var(--shadow)]">
-            <div class="flex items-center gap-[.4rem] border-b border-line bg-surface-2 px-4 py-[.8rem]"><i class="size-[11px] rounded-full bg-[#ff5f57]"></i><i class="size-[11px] rounded-full bg-[#febc2e]"></i><i class="size-[11px] rounded-full bg-[#28c840]"></i><span class="ml-[.6rem] font-mono text-[.78rem] text-muted">developer.js</span></div>
-            <pre class="overflow-x-auto p-[1.4rem] font-mono text-[clamp(.78rem,1.6vw,.9rem)] leading-[1.8]" id="codeCard"></pre>
+        <div aria-hidden="true">
+          <!-- Ventana de editor: fondo oscuro fijo en ambos temas (los colores del código lo requieren) -->
+          <div class="animate-[float_6s_ease-in-out_infinite] overflow-hidden rounded-2xl border border-line bg-[#0f1320] text-[#e7eaf3] shadow-[var(--shadow)]">
+            <div class="flex items-center gap-[.4rem] border-b border-white/10 bg-[#171c2b] px-4 py-[.8rem]"><i class="size-[11px] rounded-full bg-[#ff5f57]"></i><i class="size-[11px] rounded-full bg-[#febc2e]"></i><i class="size-[11px] rounded-full bg-[#28c840]"></i><span class="ml-[.6rem] font-mono text-[.78rem] text-[#9aa3b8]">developer.js</span></div>
+            <pre class="min-h-56 overflow-x-auto p-[1.4rem] font-mono text-[clamp(.78rem,1.6vw,.9rem)] leading-[1.8]" id="codeCard"></pre>
           </div>
         </div>
       </div>
     </section>
 
     <!-- STATS -->
-    <section class="pb-8">
+    <section class="pb-8" id="estadisticas" hidden>
       <div class="wrap grid grid-cols-2 gap-4 md:grid-cols-4" id="statsGrid"></div>
     </section>
 
@@ -134,7 +145,7 @@
     <section class="py-[clamp(4rem,9vw,7rem)]" id="sobre-mi">
       <div class="wrap">
         <header class="reveal mb-12">
-          <span class="eyebrow" data-i18n="about.eyebrow">01 · Sobre mí</span>
+          <span class="eyebrow" data-i18n="about.eyebrow">Sobre mí</span>
           <h2 class="title max-w-[22ch]" id="aboutTitle"></h2>
         </header>
         <div class="reveal grid gap-10 lg:grid-cols-[1.4fr_1fr]">
@@ -148,10 +159,10 @@
     <section class="bg-alt py-[clamp(4rem,9vw,7rem)]" id="habilidades">
       <div class="wrap">
         <header class="reveal mb-12">
-          <span class="eyebrow" data-i18n="skills.eyebrow">02 · Habilidades</span>
+          <span class="eyebrow" data-i18n="skills.eyebrow">Habilidades</span>
           <h2 class="title max-w-[22ch]" data-i18n="skills.title">Tecnologías con las que trabajo</h2>
         </header>
-        <div class="grid gap-5 md:grid-cols-2" id="skillsGrid"></div>
+        <div class="grid min-h-48 gap-5 md:grid-cols-2" id="skillsGrid"></div>
       </div>
     </section>
 
@@ -159,19 +170,31 @@
     <section class="py-[clamp(4rem,9vw,7rem)]" id="proyectos">
       <div class="wrap">
         <header class="reveal mb-12">
-          <span class="eyebrow" data-i18n="projects.eyebrow">03 · Proyectos</span>
+          <span class="eyebrow" data-i18n="projects.eyebrow">Proyectos</span>
           <h2 class="title max-w-[22ch]" data-i18n="projects.title">Cosas que he construido</h2>
         </header>
-        <div class="reveal mb-8 flex flex-wrap gap-[.6rem]" id="projectFilters"></div>
-        <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3" id="projectsGrid"></div>
+        <div class="reveal mb-8 flex flex-wrap gap-[.6rem]" id="projectFilters" role="group"></div>
+        <p class="sr-only" id="projectsStatus" role="status"></p>
+        <div class="grid min-h-96 gap-6 md:grid-cols-2 lg:grid-cols-3" id="projectsGrid"></div>
       </div>
     </section>
 
-    <!-- EXPERIENCIA -->
-    <section class="bg-alt py-[clamp(4rem,9vw,7rem)]" id="experiencia">
+    <!-- TESTIMONIOS (se muestra solo si hay testimonios en el contenido) -->
+    <section class="bg-alt py-[clamp(4rem,9vw,7rem)]" id="testimonios" hidden>
       <div class="wrap">
         <header class="reveal mb-12">
-          <span class="eyebrow" data-i18n="experience.eyebrow">04 · Experiencia</span>
+          <span class="eyebrow" data-i18n="testimonials.eyebrow">Testimonios</span>
+          <h2 class="title max-w-[22ch]" data-i18n="testimonials.title">Lo que dicen quienes han trabajado conmigo</h2>
+        </header>
+        <div class="grid gap-6 md:grid-cols-2" id="testimonialsGrid"></div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCIA (se muestra solo si hay experiencia en el contenido) -->
+    <section class="bg-alt py-[clamp(4rem,9vw,7rem)]" id="experiencia" hidden>
+      <div class="wrap">
+        <header class="reveal mb-12">
+          <span class="eyebrow" data-i18n="experience.eyebrow">Experiencia</span>
           <h2 class="title max-w-[22ch]" data-i18n="experience.title">Trayectoria profesional</h2>
         </header>
         <ol class="relative max-w-[780px] pl-8 before:absolute before:top-1.5 before:bottom-1.5 before:left-1.5 before:w-0.5 before:bg-[linear-gradient(to_bottom,var(--color-accent),var(--color-accent-2),transparent)] before:content-['']" id="timeline"></ol>
@@ -183,25 +206,32 @@
       <div class="wrap">
         <div class="reveal grid gap-10 rounded-[22px] border border-line bg-surface p-[clamp(1.5rem,4vw,3rem)] shadow-[var(--shadow)] lg:grid-cols-[1fr_1.1fr] lg:items-start">
           <div>
-            <span class="eyebrow" data-i18n="contact.eyebrow">05 · Contacto</span>
+            <span class="eyebrow" data-i18n="contact.eyebrow">Contacto</span>
             <h2 class="title mb-4 text-[clamp(1.7rem,4vw,2.4rem)]" id="contactTitle"></h2>
             <p class="text-muted" id="contactText"></p>
             <ul class="mt-8 grid gap-4" id="contactLinks"></ul>
           </div>
-          <form class="box grid gap-4 bg-bg p-7" id="contactForm" novalidate>
-            <label class="grid gap-[.4rem] text-[.88rem] font-medium"><span data-i18n="form.name">Nombre</span>
-              <input class="field" type="text" name="name" required placeholder="Tu nombre" data-i18n-attr="placeholder:form.namePh">
-            </label>
-            <label class="grid gap-[.4rem] text-[.88rem] font-medium"><span data-i18n="form.email">Correo</span>
-              <input class="field" type="email" name="email" required placeholder="tu@correo.com" data-i18n-attr="placeholder:form.emailPh">
-            </label>
-            <label class="grid gap-[.4rem] text-[.88rem] font-medium"><span data-i18n="form.message">Mensaje</span>
-              <textarea class="field" name="message" rows="5" required placeholder="Cuéntame sobre tu proyecto..." data-i18n-attr="placeholder:form.messagePh"></textarea>
-            </label>
+          <form class="box grid gap-4 bg-bg p-7 [html:not(.js)_&]:hidden" id="contactForm" novalidate>
+            <p class="text-[.85rem] text-muted" data-i18n="form.required">Todos los campos son obligatorios.</p>
+            <div class="grid gap-[.4rem]">
+              <label class="text-[.88rem] font-medium" for="f-name" data-i18n="form.name">Nombre</label>
+              <input class="field" id="f-name" type="text" name="name" required aria-required="true" maxlength="100" autocomplete="name" placeholder="Tu nombre" data-i18n-attr="placeholder:form.namePh" aria-describedby="err-name">
+              <p class="text-[.85rem] text-err" id="err-name" hidden></p>
+            </div>
+            <div class="grid gap-[.4rem]">
+              <label class="text-[.88rem] font-medium" for="f-email" data-i18n="form.email">Correo</label>
+              <input class="field" id="f-email" type="email" name="email" required aria-required="true" maxlength="150" autocomplete="email" inputmode="email" placeholder="tu@correo.com" data-i18n-attr="placeholder:form.emailPh" aria-describedby="err-email">
+              <p class="text-[.85rem] text-err" id="err-email" hidden></p>
+            </div>
+            <div class="grid gap-[.4rem]">
+              <label class="text-[.88rem] font-medium" for="f-message" data-i18n="form.message">Mensaje</label>
+              <textarea class="field" id="f-message" name="message" rows="5" required aria-required="true" maxlength="5000" placeholder="Cuéntame sobre tu proyecto..." data-i18n-attr="placeholder:form.messagePh" aria-describedby="err-message"></textarea>
+              <p class="text-[.85rem] text-err" id="err-message" hidden></p>
+            </div>
             <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
-            <button class="btn btn-primary disabled:opacity-60" type="submit" data-i18n="form.submit">Enviar mensaje</button>
+            <button class="btn btn-primary" type="submit" data-i18n="form.submit">Enviar mensaje</button>
             <p class="min-h-[1.4em] text-[.88rem]" id="formNote" role="status"></p>
-            <p class="text-[.72rem] leading-snug text-muted"><span data-i18n="form.recaptcha1">Este sitio está protegido por reCAPTCHA y se aplican la </span><a data-i18n="form.privacy" class="underline hover:text-fg" href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Política de privacidad</a><span data-i18n="form.recaptcha2"> y las </span><a data-i18n="form.terms" class="underline hover:text-fg" href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer">Condiciones del servicio</a><span data-i18n="form.recaptcha3"> de Google.</span></p>
+            <p class="text-[.78rem] leading-snug text-muted"><span data-i18n="form.recaptcha1">Este sitio está protegido por reCAPTCHA y se aplican la </span><a data-i18n="form.privacy" class="underline hover:text-fg" href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Política de privacidad</a><span data-i18n="form.recaptcha2"> y las </span><a data-i18n="form.terms" class="underline hover:text-fg" href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer">Condiciones del servicio</a><span data-i18n="form.recaptcha3"> de Google.</span></p>
           </form>
         </div>
       </div>
@@ -212,7 +242,7 @@
     <div class="wrap pt-12 pb-8">
       <div class="flex flex-col items-center gap-6 text-center lg:flex-row lg:justify-between lg:text-left">
         <div>
-          <a href="#inicio" class="font-mono text-[1.15rem] font-medium text-fg [&>span]:text-gradient [&>span]:font-bold" id="footerLogo"></a>
+          <a href="#inicio" class="inline-flex min-h-11 items-center font-mono text-[1.15rem] font-medium text-fg [&>span]:text-gradient [&>span]:font-bold" id="footerLogo"></a>
           <p class="mt-1 text-[.85rem]" id="footerTagline"></p>
         </div>
         <nav aria-label="Secciones" data-i18n-attr="aria-label:nav.sections">
@@ -222,7 +252,7 @@
       </div>
       <div class="mt-8 flex flex-col-reverse items-center gap-4 border-t border-line pt-6 text-[.82rem] sm:flex-row sm:justify-between">
         <p class="text-center" id="footerText"></p>
-        <a href="#inicio" class="rounded-full border border-line px-4 py-1.5 transition-colors hover:border-accent hover:text-fg" data-i18n="footer.top">Volver arriba ↑</a>
+        <a href="#inicio" class="inline-flex min-h-11 items-center rounded-full border border-line px-4 py-1.5 transition-colors hover:border-accent hover:text-fg" data-i18n="footer.top">Volver arriba ↑</a>
       </div>
     </div>
   </footer>
