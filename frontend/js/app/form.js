@@ -17,18 +17,48 @@
     return recaptchaLoading;
   }
 
+  // Errores por campo: se guarda qué campos fallan y se escriben con t() para que sigan el idioma activo
+  const FIELDS = ['name', 'email', 'message'];
+  const invalid = new Set();
+  const field = (n) => document.getElementById(`f-${n}`);
+  function renderFormErrors() {
+    FIELDS.forEach((n) => {
+      const input = field(n), msg = document.getElementById(`err-${n}`);
+      if (!input || !msg) return;
+      const bad = invalid.has(n);
+      msg.hidden = !bad;
+      msg.textContent = bad ? t(`err.${n}`) : '';
+      if (bad) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
+    });
+  }
+  // Mismo criterio que el backend: sin espacios ni caracteres de cabecera en el correo
+  const EMAIL = /^[^\s@<>(),;:"\\[\]]+@[^\s@<>(),;:"\\[\]]+\.[^\s@<>(),;:"\\[\]]+$/;
+
   // Formulario: envía el mensaje al backend (state.S.formEndpoint) o, sin ruta, abre el cliente de correo
   function setupForm() {
     const form = $('#contactForm'), note = $('#formNote'), submit = form.querySelector('[type=submit]');
     const noteClass = 'min-h-[1.4em] text-[.88rem]';
-    const colors = { ok: 'text-[#22c55e]', err: 'text-[#f87171]', wait: 'text-muted' };
+    const colors = { ok: 'text-ok', err: 'text-err', wait: 'text-muted' };
     const say = (text, kind) => { note.textContent = text; note.className = `${noteClass} ${colors[kind]}`; };
     form.addEventListener('focusin', () => loadRecaptcha().catch(() => {}), { once: true });
+    // Al corregir un campo, su error desaparece
+    form.addEventListener('input', (e) => {
+      const n = e.target.name;
+      if (invalid.delete(n)) renderFormErrors();
+    });
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const d = new FormData(form);
       const name = d.get('name').trim(), email = d.get('email').trim(), msg = d.get('message').trim();
-      if (!name || !/^\S+@\S+\.\S+$/.test(email) || !msg) return say(t('msg.invalid'), 'err');
+      invalid.clear();
+      if (!name) invalid.add('name');
+      if (!EMAIL.test(email)) invalid.add('email');
+      if (!msg) invalid.add('message');
+      renderFormErrors();
+      if (invalid.size) {
+        say(t('msg.invalid'), 'err');
+        return field(FIELDS.find((n) => invalid.has(n))).focus(); // lleva el foco al primer campo con error
+      }
       if (d.get('botcheck')) return; // trampa para bots
 
       if (!state.S.formEndpoint) {
@@ -40,6 +70,8 @@
       }
 
       submit.disabled = true;
+      submit.textContent = t('msg.sending');
+      form.setAttribute('aria-busy', 'true');
       say(t('msg.sending'), 'wait');
       try {
         const grecaptcha = await loadRecaptcha();
@@ -59,10 +91,12 @@
         say(t('msg.fail', { email: state.S.email }), 'err');
       } finally {
         submit.disabled = false;
+        submit.textContent = t('form.submit');
+        form.removeAttribute('aria-busy');
       }
     });
   }
 
 
-  App.setupForm = setupForm;
+  Object.assign(App, { setupForm, renderFormErrors });
 })();

@@ -20,8 +20,11 @@
     App.renderAbout();
     App.renderSkills();
     App.renderProjects();
+    App.renderTestimonials();
     App.renderExperience();
     App.renderContact();
+    App.updateThemeLabel();
+    App.renderFormErrors();
     App.typeRoles();
     App.setupReveal();
     $('#formNote').textContent = ''; // el mensaje anterior estaba en otro idioma
