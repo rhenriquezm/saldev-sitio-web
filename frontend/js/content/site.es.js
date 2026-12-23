@@ -134,6 +134,15 @@ const SITE = {
       image: "assets/img/presence-monitor.svg",
       demo: "",
       repo: "https://github.com/rhenriquezm/presence-monitor-app"
+    },
+    {
+      title: "Alme TV Stream",
+      category: "Web App",
+      description: "Reproductor IPTV ligero para LG webOS (probado en webOS 6.5) con API Xtream Codes, listas virtualizadas, carga por categoría y video nativo, empaquetado como .ipk con ares-cli.",
+      tags: ["JavaScript", "webOS", "Xtream Codes", "HTML", "CSS"],
+      image: "assets/img/alme-tv-stream.svg",
+      demo: "",
+      repo: "https://github.com/rhenriquezm/steam-tv-app"
     }
   ],
 
