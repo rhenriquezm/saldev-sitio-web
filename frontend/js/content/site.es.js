@@ -123,7 +123,7 @@ const SITE = {
       description: "Sitio inmobiliario con catálogo de propiedades, formulario de contacto por correo y panel de administración para editar contenido, fotos y usuarios.",
       tags: ["Node.js", "MySQL", "JavaScript", "HTML", "CSS"],
       image: "assets/img/scala-propiedades.svg",
-      demo: "https://scalapropiedades.cl",
+      demo: "",
       repo: "https://github.com/rhenriquezm/scala-propiedades-sitio-web"
     },
     {
