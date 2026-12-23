@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+  <rect width="640" height="360" fill="url(#g)"/>
+  <!-- televisor -->
+  <rect x="90" y="40" width="460" height="260" rx="16" fill="#141824"/>
+  <rect x="106" y="56" width="428" height="228" rx="8" fill="#0f121a"/>
+  <!-- lista de categorias -->
+  <rect x="120" y="72" width="110" height="10" rx="5" fill="#e7eaf3" opacity=".7"/>
+  <rect x="120" y="96" width="110" height="26" rx="8" fill="#7c5cff" opacity=".45"/>
+  <rect x="130" y="105" width="64" height="8" rx="4" fill="#e7eaf3" opacity=".85"/>
+  <rect x="120" y="130" width="110" height="26" rx="8" fill="#e7eaf3" opacity=".06"/>
+  <rect x="130" y="139" width="76" height="8" rx="4" fill="#e7eaf3" opacity=".6"/>
+  <rect x="120" y="164" width="110" height="26" rx="8" fill="#e7eaf3" opacity=".06"/>
+  <rect x="130" y="173" width="52" height="8" rx="4" fill="#e7eaf3" opacity=".6"/>
+  <rect x="120" y="198" width="110" height="26" rx="8" fill="#e7eaf3" opacity=".06"/>
+  <rect x="130" y="207" width="68" height="8" rx="4" fill="#e7eaf3" opacity=".6"/>
+  <!-- reproductor -->
+  <rect x="246" y="72" width="274" height="152" rx="10" fill="url(#g)" opacity=".9"/>
+  <circle cx="383" cy="148" r="26" fill="#0f121a" opacity=".6"/>
+  <path d="M375 134l22 14-22 14z" fill="#fff"/>
+  <rect x="262" y="206" width="242" height="6" rx="3" fill="#fff" opacity=".35"/>
+  <rect x="262" y="206" width="110" height="6" rx="3" fill="#fff"/>
+  <!-- tarjetas -->
+  <rect x="246" y="236" width="86" height="36" rx="8" fill="#e7eaf3" opacity=".1"/>
+  <rect x="340" y="236" width="86" height="36" rx="8" fill="#e7eaf3" opacity=".1"/>
+  <rect x="434" y="236" width="86" height="36" rx="8" fill="#e7eaf3" opacity=".1"/>
+  <!-- base -->
+  <rect x="280" y="300" width="80" height="14" fill="#141824"/>
+  <rect x="230" y="314" width="180" height="10" rx="5" fill="#141824"/>
+</svg>
