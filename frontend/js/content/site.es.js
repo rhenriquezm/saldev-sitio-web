@@ -143,6 +143,15 @@ const SITE = {
       image: "assets/img/alme-tv-stream.svg",
       demo: "",
       repo: "https://github.com/rhenriquezm/steam-tv-app"
+    },
+    {
+      title: "Memory Room",
+      category: "Web App",
+      description: "Habitación en realidad virtual para guardar recuerdos familiares, que se recorre con un Meta Quest 2 desde el navegador. Cada objeto guarda un audio, un video o fotos; todo se genera por código, sin modelos 3D externos.",
+      tags: ["Three.js", "WebXR", "TypeScript", "Vite"],
+      image: "assets/img/memory-room.svg",
+      demo: "",
+      repo: "https://github.com/rhenriquezm/memory-room-app"
     }
   ],
 
