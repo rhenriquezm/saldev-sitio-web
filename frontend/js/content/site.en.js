@@ -41,7 +41,8 @@ const SITE_EN = {
     { title: "Karen and Jorge's Wedding", description: "Wedding invitation site with countdown, RSVP, map location and a photo gallery that guests upload by scanning a QR code, with a live view." },
     { title: "Scala Propiedades", description: "Real estate site with a property catalog, email contact form and an admin panel to edit content, photos and users." },
     { title: "Presence monitor", description: "Ultrasonic sensor on a Raspberry Pi that detects movement through a hallway or door, stores the history, notifies your phone and is queried from a PWA." },
-    { title: "Alme TV Stream", description: "Lightweight IPTV player for LG webOS (tested on webOS 6.5) using the Xtream Codes API, with virtualized lists, per-category loading and native video, packaged as an .ipk with ares-cli." }
+    { title: "Alme TV Stream", description: "Lightweight IPTV player for LG webOS (tested on webOS 6.5) using the Xtream Codes API, with virtualized lists, per-category loading and native video, packaged as an .ipk with ares-cli." },
+    { title: "Memory Room", description: "Virtual reality room to keep family memories, explored with a Meta Quest 2 from the headset browser. Each object stores an audio, a video or photos; everything is generated in code, with no external 3D models." }
   ],
   contact: {
     title: "Shall we work together?",
